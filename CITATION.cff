@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the associated Results in Engineering article."
+title: "HERO-NO"
+version: "1.0.0"
+authors:
+  - family-names: Li
+    given-names: Guanze
+  - family-names: Liu
+    given-names: Xiaobo
+  - family-names: Guo
+    given-names: Meng
+references:
+  - type: article
+    title: "A physics-prior residual neural operator with grid-level conformal coverage for porous-electrode multiphysics fields: Verification and reliability"
+    doi: 10.1016/j.rineng.2026.114926
+    authors:
+      - family-names: Li
+        given-names: Guanze
+      - family-names: Liu
+        given-names: Xiaobo
+      - family-names: Guo
+        given-names: Meng
