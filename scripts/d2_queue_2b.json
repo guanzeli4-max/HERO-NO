@@ -1,0 +1,335 @@
+[
+  {
+    "model": "prior",
+    "tag": "misprior",
+    "seeds": [
+      0
+    ],
+    "model_kw": {
+      "kappa_D": 3.7
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "L0L1",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "l2": false,
+      "l3": false,
+      "l4": false,
+      "gate": false
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "noL1",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "l1": false
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "noL2",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "l2": false
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "noL3",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "l3": false
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "noL4",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "l4": false
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "nogate",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "gate": false
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "misprior",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "prior_kappa_D": 3.7
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "layoutb",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "layout": "b"
+    }
+  },
+  {
+    "model": "fno",
+    "tag": "layoutb",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "layout": "b"
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "misprior_noL2",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "prior_kappa_D": 3.7,
+      "l2": false
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "misprior_noL3",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "prior_kappa_D": 3.7,
+      "l3": false
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "n120",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_train": 120,
+    "epochs": 1200
+  },
+  {
+    "model": "heronet",
+    "tag": "n240",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_train": 240,
+    "epochs": 600
+  },
+  {
+    "model": "heronet",
+    "tag": "n480",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_train": 480,
+    "epochs": 300
+  },
+  {
+    "model": "fno",
+    "tag": "n120",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_train": 120,
+    "epochs": 800
+  },
+  {
+    "model": "fno",
+    "tag": "n240",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_train": 240,
+    "epochs": 400
+  },
+  {
+    "model": "fno",
+    "tag": "n480",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_train": 480,
+    "epochs": 200
+  },
+  {
+    "model": "unet",
+    "tag": "n120",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_train": 120,
+    "epochs": 800
+  },
+  {
+    "model": "unet",
+    "tag": "n240",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_train": 240,
+    "epochs": 400
+  },
+  {
+    "model": "unet",
+    "tag": "n480",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_train": 480,
+    "epochs": 200
+  },
+  {
+    "model": "unet",
+    "tag": "c16_lr3e-4",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "model_kw": {
+      "base_channels": 16
+    },
+    "lr": 0.0003
+  },
+  {
+    "model": "unet",
+    "tag": "c16_lr1e-3",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "model_kw": {
+      "base_channels": 16
+    },
+    "lr": 0.001
+  },
+  {
+    "model": "unet",
+    "tag": "c32_lr3e-4",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "model_kw": {
+      "base_channels": 32
+    },
+    "lr": 0.0003
+  },
+  {
+    "model": "unet",
+    "tag": "c64_lr3e-4",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "model_kw": {
+      "base_channels": 64
+    },
+    "lr": 0.0003
+  },
+  {
+    "model": "unet",
+    "tag": "c64_lr1e-3",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "model_kw": {
+      "base_channels": 64
+    },
+    "lr": 0.001
+  }
+]

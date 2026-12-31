@@ -1,0 +1,258 @@
+{
+ "profile": "dev",
+ "runs": {
+  "heronet": "heronet",
+  "prior": "prior",
+  "mlp": "mlp",
+  "unet": "unet__b18k",
+  "deeponet": "deeponet__b18k",
+  "fno": "fno__b18k",
+  "lno": "lno__b18k",
+  "pinn": "pinn",
+  "fno_res": "fno_res"
+ },
+ "common": {
+  "optimizer": "AdamW",
+  "weight_decay": 1e-05,
+  "warmup_epochs": 5,
+  "schedule": "linear warm-up, then cosine decay (scripts/d2_train.py _cosine_warmup)",
+  "pinn_pde_lambda": 1.0,
+  "defaults_code": {
+   "DEFAULTS": {
+    "heronet": {
+     "epochs": 150,
+     "lr": 0.0005
+    },
+    "fno_res": {
+     "epochs": 150,
+     "lr": 0.001
+    }
+   },
+   "BASE_DEFAULT": {
+    "epochs": 100,
+    "lr": 0.001
+   }
+  }
+ },
+ "models": {
+  "heronet": {
+   "run": "heronet",
+   "arch": {
+    "heronet": {
+     "l1": true,
+     "l2": true,
+     "l3": true,
+     "l4": true,
+     "gate": true,
+     "modes": 12,
+     "rank": 4,
+     "l3_hidden": 32,
+     "l3_layers": 4,
+     "l4_hidden": 32,
+     "k_max": 10.0,
+     "prior_kappa_D": 1.0,
+     "prior_kw": null,
+     "layout": "a"
+    },
+    "l4_additive": {
+     "n_layers": 1
+    },
+    "l3_multiplicative": {
+     "r_min": 0.7,
+     "r_max": 1.4
+    }
+   },
+   "train": {
+    "epochs": 150,
+    "lr": 0.0005,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 126108,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 18000
+   }
+  },
+  "fno": {
+   "run": "fno__b18k",
+   "arch": {
+    "n_modes": [
+     16,
+     16
+    ],
+    "hidden_channels": 64,
+    "n_layers": 4
+   },
+   "train": {
+    "epochs": 150,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 2411971,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 18000
+   }
+  },
+  "deeponet": {
+   "run": "deeponet__b18k",
+   "arch": {
+    "branch_hidden": 256,
+    "branch_depth": 4,
+    "trunk_hidden": 128,
+    "trunk_depth": 4,
+    "latent_dim": 128
+   },
+   "train": {
+    "epochs": 150,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 366083,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 18000
+   }
+  },
+  "unet": {
+   "run": "unet__b18k",
+   "arch": {
+    "base_channels": 32
+   },
+   "train": {
+    "epochs": 150,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 7765987,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 18000
+   }
+  },
+  "lno": {
+   "run": "lno__b18k",
+   "arch": {
+    "dim": 128,
+    "n_latent": 256,
+    "n_blocks": 4,
+    "n_heads": 8,
+    "mlp_ratio": 4.0
+   },
+   "train": {
+    "epochs": 150,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 1026691,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 18000
+   }
+  },
+  "mlp": {
+   "run": "mlp",
+   "arch": {
+    "hidden_dim": 256,
+    "depth": 4
+   },
+   "train": {
+    "epochs": 100,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 201731,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 12000
+   }
+  },
+  "pinn": {
+   "run": "pinn",
+   "arch": {
+    "hidden_dim": 256,
+    "depth": 4,
+    "pde_lambda": 1.0,
+    "sigma_bulk": 2000000.0,
+    "D_H2_eff_max": 0.0001,
+    "D_H2O_eff_max": 0.0001,
+    "bruggeman_exponent": 1.5,
+    "eps_floor": 0.001
+   },
+   "train": {
+    "epochs": 100,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 201731,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 12000
+   }
+  },
+  "fno_res": {
+   "run": "fno_res",
+   "arch": {
+    "n_modes": [
+     16,
+     16
+    ],
+    "hidden_channels": 64,
+    "n_layers": 4
+   },
+   "train": {
+    "epochs": 150,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 2412355,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 18000
+   }
+  }
+ },
+ "budget_12k": {
+  "unet": {
+   "run": "unet",
+   "train": {
+    "epochs": 100,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 7765987,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 12000
+   }
+  },
+  "deeponet": {
+   "run": "deeponet",
+   "train": {
+    "epochs": 100,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 366083,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 12000
+   }
+  },
+  "fno": {
+   "run": "fno",
+   "train": {
+    "epochs": 100,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 2411971,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 12000
+   }
+  },
+  "lno": {
+   "run": "lno",
+   "train": {
+    "epochs": 100,
+    "lr": 0.001,
+    "batch": 8,
+    "n_train": 960,
+    "n_parameters": 1026691,
+    "steps_per_epoch": 120,
+    "optimizer_steps": 12000
+   }
+  }
+ },
+ "steps_ratio_heronet_vs_fno": 1.0
+}

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hero-no"
+version = "1.0.0"
+description = "Hierarchical Effective-medium Residual Operator with Neural-Operator residuals + POREMP-SOFC conformal calibration"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Guanzeli" },
+]
+license = { text = "MIT" }
+keywords = [
+    "neural operator",
+    "Fourier neural operator",
+    "SOFC",
+    "porous electrode",
+    "conformal prediction",
+    "uncertainty quantification",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = ["numpy>=1.26,<2", "scipy>=1.13", "h5py", "torch>=2.4", "neuraloperator==2.0.0", "psutil", "threadpoolctl", "sympy", "matplotlib"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hero_no"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --strict-markers"
+markers = [
+    "slow: tests that take more than a few seconds",
+    "gpu: tests that require a CUDA GPU",
+    "fem: tests that require dolfinx (run inside the hero-fem conda env)",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "C4", "UP"]
+ignore = ["E501"]  # black handles line length

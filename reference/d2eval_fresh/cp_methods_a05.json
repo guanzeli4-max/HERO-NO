@@ -1,0 +1,299 @@
+{
+  "alpha": 0.05,
+  "target": 0.95,
+  "profile": "fresh",
+  "runs": {
+    "heronet": "heronet",
+    "prior": "prior",
+    "mlp": "mlp",
+    "unet": "unet__b18k",
+    "deeponet": "deeponet__b18k",
+    "fno": "fno__b18k",
+    "lno": "lno__b18k",
+    "pinn": "pinn",
+    "fno_res": "fno_res"
+  },
+  "K": 50,
+  "n_cal": 320,
+  "n_pool": 640,
+  "c_f": [
+    0.14968879255574072,
+    0.0757318106837553,
+    1.7865141041826544
+  ],
+  "seed": 0,
+  "models_seeds": {
+    "heronet": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "prior": [
+      0
+    ],
+    "mlp": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "unet": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "deeponet": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fno": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "lno": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "pinn": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fno_res": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "fields": [
+    "x_h2",
+    "eta",
+    "jt"
+  ],
+  "sigma_floor": [
+    0.00014968879255574072,
+    7.57318106837553e-05,
+    0.0017865141041826544
+  ],
+  "residual": "|ensemble mean - y|",
+  "repartitions": {
+    "path": "outputs/d2eval_fresh/repartitions.npz",
+    "rng": "numpy default_rng(0)",
+    "one permutation per repartition shared across fields, methods, models": true
+  },
+  "h": 3.9252906867305644,
+  "n_train": 960,
+  "cond_vars": [
+    "T",
+    "x_in",
+    "J",
+    "la",
+    "d_pore",
+    "log_i_ref",
+    "rib_frac",
+    "log_eps_tau_mean"
+  ],
+  "cond_standardization": "training-split mean/std (ddof 0)",
+  "r_scale": 0.16530587273864855,
+  "lam": 2.0,
+  "jt_sup_on_border_frac": 0.98125,
+  "jt_pde_vs_supnorm_same_covered_set_reps": 50,
+  "methods": {
+    "x_h2": {
+      "pooled": {
+        "cov_mean": 0.946475112915039,
+        "cov_std": 0.01324938470599415,
+        "frac_ge_target": 0.44,
+        "n_rep": 50,
+        "hw_mean": 0.014021816313266745,
+        "hw_std": 0.0008546142639961193
+      },
+      "cellwise": {
+        "cov_mean": 0.9471456146240235,
+        "cov_std": 0.013435229171347329,
+        "frac_ge_target": 0.44,
+        "n_rep": 50,
+        "hw_mean": 0.014106943969403797,
+        "hw_std": 0.0009428809671944451
+      },
+      "supnorm": {
+        "cov_mean": 0.9459375,
+        "cov_std": 0.01889031258181758,
+        "frac_ge_target": 0.52,
+        "n_rep": 50,
+        "hw_mean": 0.03208895209431649,
+        "hw_std": 0.002300933541528127
+      },
+      "sigma_ens": {
+        "cov_mean": 0.9461021575927735,
+        "cov_std": 0.009160305004890774,
+        "frac_ge_target": 0.36,
+        "n_rep": 50,
+        "hw_mean": 0.01415059791308607,
+        "hw_std": 0.0006223336252146274
+      },
+      "uqno": {
+        "cov_mean": 0.9899054412841797,
+        "cov_std": 0.002990763460243989,
+        "frac_ge_target": 1.0,
+        "n_rep": 50,
+        "hw_mean": 0.0267954374847486,
+        "hw_std": 0.0018044292077599295,
+        "func_frac_mean": 0.9451249999999999,
+        "func_frac_std": 0.014835406489688303
+      },
+      "lsci": {
+        "cov_mean": 0.9529374999999999,
+        "cov_std": 0.016827574135195787,
+        "frac_ge_target": 0.72,
+        "n_rep": 50,
+        "hw_mean": 0.09072519124548173,
+        "hw_std": 0.00959289864192046,
+        "n_inf_total": 0,
+        "n_inf_max": 0
+      }
+    },
+    "eta": {
+      "pooled": {
+        "cov_mean": 0.9474447631835937,
+        "cov_std": 0.012354700112566234,
+        "frac_ge_target": 0.48,
+        "n_rep": 50,
+        "hw_mean": 0.0052173892557621,
+        "hw_std": 0.0002519441688417964
+      },
+      "cellwise": {
+        "cov_mean": 0.9481931152343751,
+        "cov_std": 0.012353624597060955,
+        "frac_ge_target": 0.5,
+        "n_rep": 50,
+        "hw_mean": 0.005242875629216315,
+        "hw_std": 0.0002487651458370052
+      },
+      "supnorm": {
+        "cov_mean": 0.9533125,
+        "cov_std": 0.015038879247823364,
+        "frac_ge_target": 0.66,
+        "n_rep": 50,
+        "hw_mean": 0.018112506598234178,
+        "hw_std": 0.0012897058001266378
+      },
+      "sigma_ens": {
+        "cov_mean": 0.9471637573242188,
+        "cov_std": 0.007864860174521182,
+        "frac_ge_target": 0.38,
+        "n_rep": 50,
+        "hw_mean": 0.005548933101205339,
+        "hw_std": 0.00020286711290671468
+      },
+      "pde_weighted": {
+        "cov_mean": 0.9531875000000001,
+        "cov_std": 0.015432358372879361,
+        "frac_ge_target": 0.66,
+        "n_rep": 50,
+        "hw_mean": 0.11454792832905443,
+        "hw_std": 0.009793521941206387
+      },
+      "uqno": {
+        "cov_mean": 0.9879345855712891,
+        "cov_std": 0.002688795015479276,
+        "frac_ge_target": 1.0,
+        "n_rep": 50,
+        "hw_mean": 0.009272441195153452,
+        "hw_std": 0.0003975825170941626,
+        "func_frac_mean": 0.944125,
+        "func_frac_std": 0.01834859445209215
+      },
+      "lsci": {
+        "cov_mean": 0.950875,
+        "cov_std": 0.01391883817430352,
+        "frac_ge_target": 0.56,
+        "n_rep": 50,
+        "hw_mean": 0.04024185841617442,
+        "hw_std": 0.0021189368973066063,
+        "n_inf_total": 0,
+        "n_inf_max": 0
+      }
+    },
+    "jt": {
+      "pooled": {
+        "cov_mean": 0.9493397827148436,
+        "cov_std": 0.0034145732749168464,
+        "frac_ge_target": 0.42,
+        "n_rep": 50,
+        "hw_mean": 0.07116846168041228,
+        "hw_std": 0.0014297872084117614
+      },
+      "cellwise": {
+        "cov_mean": 0.9495211944580078,
+        "cov_std": 0.007108160626039954,
+        "frac_ge_target": 0.46,
+        "n_rep": 50,
+        "hw_mean": 0.06479158469807757,
+        "hw_std": 0.001519654520424801
+      },
+      "supnorm": {
+        "cov_mean": 0.9510625,
+        "cov_std": 0.01523898167529577,
+        "frac_ge_target": 0.56,
+        "n_rep": 50,
+        "hw_mean": 1.4833644065856932,
+        "hw_std": 0.08780211670391852
+      },
+      "sigma_ens": {
+        "cov_mean": 0.9494297790527342,
+        "cov_std": 0.003943571410046644,
+        "frac_ge_target": 0.4,
+        "n_rep": 50,
+        "hw_mean": 0.06844049510102611,
+        "hw_std": 0.0014053087372313297
+      },
+      "pde_weighted": {
+        "cov_mean": 0.9510625,
+        "cov_std": 0.01523898167529577,
+        "frac_ge_target": 0.56,
+        "n_rep": 50,
+        "hw_mean": 9.37905819776248,
+        "hw_std": 0.6395522223567397
+      },
+      "uqno": {
+        "cov_mean": 0.98665234375,
+        "cov_std": 0.001997580946928051,
+        "frac_ge_target": 1.0,
+        "n_rep": 50,
+        "hw_mean": 0.10997670848424129,
+        "hw_std": 0.0047129931164592125,
+        "func_frac_mean": 0.94475,
+        "func_frac_std": 0.017839723646848302
+      },
+      "lsci": {
+        "cov_mean": 0.95375,
+        "cov_std": 0.015934435979977454,
+        "frac_ge_target": 0.64,
+        "n_rep": 50,
+        "hw_mean": 0.5570174004877306,
+        "hw_std": 0.0383744877693575,
+        "n_inf_total": 0,
+        "n_inf_max": 0
+      }
+    }
+  }
+}

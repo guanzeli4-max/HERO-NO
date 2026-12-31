@@ -1,0 +1,255 @@
+[
+  {
+    "model": "fno_res",
+    "tag": null,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 150,
+    "lr": 0.001
+  },
+  {
+    "model": "fno",
+    "tag": "b18k",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 150,
+    "lr": 0.001
+  },
+  {
+    "model": "prior",
+    "tag": "S1",
+    "seeds": [
+      0
+    ],
+    "model_kw": {
+      "d_profile": "S1"
+    }
+  },
+  {
+    "model": "prior",
+    "tag": "S2",
+    "seeds": [
+      0
+    ],
+    "model_kw": {
+      "d_profile": "S2"
+    }
+  },
+  {
+    "model": "prior",
+    "tag": "T1",
+    "seeds": [
+      0
+    ],
+    "model_kw": {
+      "afl_lin": "eta0"
+    }
+  },
+  {
+    "model": "prior",
+    "tag": "T2",
+    "seeds": [
+      0
+    ],
+    "model_kw": {
+      "afl_gas": "inlet"
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "S1",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "prior_kw": {
+        "d_profile": "S1"
+      }
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "S2",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "prior_kw": {
+        "d_profile": "S2"
+      }
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "T1",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "prior_kw": {
+        "afl_lin": "eta0"
+      }
+    }
+  },
+  {
+    "model": "heronet",
+    "tag": "T2",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_kw": {
+      "prior_kw": {
+        "afl_gas": "inlet"
+      }
+    }
+  },
+  {
+    "model": "unet",
+    "tag": "b18k",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 150,
+    "lr": 0.001
+  },
+  {
+    "model": "deeponet",
+    "tag": "b18k",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 150,
+    "lr": 0.001
+  },
+  {
+    "model": "lno",
+    "tag": "b18k",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 150,
+    "lr": 0.001
+  },
+  {
+    "model": "fno",
+    "tag": "b18k_n120",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_train": 120,
+    "epochs": 1200,
+    "lr": 0.001
+  },
+  {
+    "model": "fno",
+    "tag": "b18k_n240",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_train": 240,
+    "epochs": 600,
+    "lr": 0.001
+  },
+  {
+    "model": "fno",
+    "tag": "b18k_n480",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_train": 480,
+    "epochs": 300,
+    "lr": 0.001
+  },
+  {
+    "model": "unet",
+    "tag": "b18k_n120",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_train": 120,
+    "epochs": 1200,
+    "lr": 0.001
+  },
+  {
+    "model": "unet",
+    "tag": "b18k_n240",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_train": 240,
+    "epochs": 600,
+    "lr": 0.001
+  },
+  {
+    "model": "unet",
+    "tag": "b18k_n480",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_train": 480,
+    "epochs": 300,
+    "lr": 0.001
+  }
+]

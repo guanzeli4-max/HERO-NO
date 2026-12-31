@@ -1,0 +1,155 @@
+{
+  "commit": "1cf2d15c2d0ad713f9edb503bb0c661a4dab14d5",
+  "fast": false,
+  "solver_tolerances": {
+    "newton_tol": 1e-10,
+    "newton_max_iter": 60,
+    "note": "defaults of solve_coupled in hero_no.d2.coupled and coupled_isobaric; MMS uses a direct sparse solve"
+  },
+  "mms": {
+    "dirichlet_first": {
+      "n": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "max_err": [
+        0.00222531474703902,
+        0.0006000845012312794,
+        0.00015497642168593728,
+        3.9322095909399835e-05,
+        9.899871102225788e-06
+      ],
+      "observed_orders": [
+        1.8907718302991896,
+        1.9531169302293612,
+        1.9786366126819608,
+        1.9898585745770172
+      ],
+      "asymptotic_order": 1.9898585745770172
+    },
+    "neumann_first": {
+      "n": [
+        16,
+        32,
+        64,
+        128,
+        256
+      ],
+      "max_err": [
+        0.00223971191591521,
+        0.0006019214997365907,
+        0.00015520865981222265,
+        3.935129764864875e-05,
+        9.903532330657328e-06
+      ],
+      "observed_orders": [
+        1.8956659231490853,
+        1.9553662941410492,
+        1.9797259384787997,
+        1.9903961172005176
+      ],
+      "asymptotic_order": 1.9903961172005176
+    }
+  },
+  "isobaric_analytic": {
+    "K": 0.0001,
+    "J": 5000.0,
+    "rows": [
+      {
+        "n": 16,
+        "converged": true,
+        "max_abs_err": 2.0317081350640365e-14
+      },
+      {
+        "n": 32,
+        "converged": true,
+        "max_abs_err": 7.760458942129844e-14
+      },
+      {
+        "n": 64,
+        "converged": true,
+        "max_abs_err": 3.4150460237469815e-13
+      }
+    ]
+  },
+  "dgm_ode": {
+    "J": 5000.0,
+    "drop_ref": 0.042069274250406186,
+    "dp_ref_Pa": 1745.6244939060416,
+    "rows": [
+      {
+        "n": 32,
+        "converged": true,
+        "drop_rel_err_max": 1.205008089991191e-08,
+        "dp_rel_err_max": 3.12806268150743e-08
+      },
+      {
+        "n": 64,
+        "converged": true,
+        "drop_rel_err_max": 1.5151467341960676e-09,
+        "dp_rel_err_max": 7.709956002510685e-09
+      },
+      {
+        "n": 128,
+        "converged": true,
+        "drop_rel_err_max": 1.1570533866908926e-09,
+        "dp_rel_err_max": 1.7331257909617733e-09
+      }
+    ]
+  },
+  "cosh_afl": {
+    "J": 1.0,
+    "rows": [
+      {
+        "n": 16,
+        "converged": true,
+        "eta_el": 2.8254133364326646e-05,
+        "eta_exact": 2.8243857728420994e-05,
+        "rel_err": 0.00036381842751290156
+      },
+      {
+        "n": 32,
+        "converged": true,
+        "eta_el": 2.8245738492571465e-05,
+        "eta_exact": 2.8243857728420994e-05,
+        "rel_err": 6.659020055106145e-05
+      },
+      {
+        "n": 64,
+        "converged": true,
+        "eta_el": 2.8243639379060825e-05,
+        "eta_exact": 2.8243857728396013e-05,
+        "rel_err": 7.730860893281239e-06
+      }
+    ]
+  },
+  "conservation": [
+    {
+      "seed": 1,
+      "rib_frac": null,
+      "n": 64,
+      "converged": true,
+      "dgm_h2_inflow_rel_mismatch": 6.86105969301541e-15,
+      "dgm_h2o_outflow_rel_mismatch": 9.376781580454394e-15,
+      "dgm_jt_mean_minus_1": 3.774758283725532e-15,
+      "isobaric_converged": true,
+      "isobaric_inflow_rel_mismatch": 1.3333326003426614e-13,
+      "isobaric_jt_mean_minus_1": 3.9968028886505635e-15
+    },
+    {
+      "seed": 2,
+      "rib_frac": 0.3337,
+      "n": 64,
+      "converged": true,
+      "dgm_h2_inflow_rel_mismatch": 5.1215119945645865e-14,
+      "dgm_h2o_outflow_rel_mismatch": 1.0243023989129172e-14,
+      "dgm_jt_mean_minus_1": 3.774758283725532e-15,
+      "isobaric_converged": true,
+      "isobaric_inflow_rel_mismatch": 3.82239144139014e-12,
+      "isobaric_jt_mean_minus_1": 1.7208456881689926e-14
+    }
+  ]
+}

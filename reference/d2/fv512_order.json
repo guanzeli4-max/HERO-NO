@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "factor": "(FE vs FV256) / (FE vs FV512), relL2/var of the 256^2 fields (FV512 cell-averaged)",
+    "p_obs": "log2(factor); FE P2 taken as the reference, so p_obs is an FE-referenced order",
+    "FE_vs_FVext_p1": "stored diag value, FV_ext = 2 FV512 - FV256 (assumes p = 1)",
+    "FE_vs_FVext_pobs": "FV_ext,p = a512 + (a512 - a256) / (2^p - 1) with p = p_obs of that case and field; p is estimated against FE, so this is not independent evidence",
+    "resolved_cases": [
+      "proto_08",
+      "test_06"
+    ]
+  },
+  "cases": {
+    "proto_08": {
+      "x_s": {
+        "factor": 1.7220174817013814,
+        "p_obs": 0.7840997888647626,
+        "FE_vs_FV256": 0.009670860495508464,
+        "FE_vs_FV512": 0.005616005991967919,
+        "FE_vs_FVext_p1": 0.0015620429675193284,
+        "FE_vs_FVext_p1_recomputed": 0.0015620429675193284,
+        "FE_vs_FVext_pobs": 0.00012787446026444162
+      },
+      "eta": {
+        "factor": 1.723001038527064,
+        "p_obs": 0.7849235711376688,
+        "FE_vs_FV256": 0.016595513668908796,
+        "FE_vs_FV512": 0.00963174908071776,
+        "FE_vs_FVext_p1": 0.0026642864229749386,
+        "FE_vs_FVext_p1_recomputed": 0.0026642864229749386,
+        "FE_vs_FVext_pobs": 2.9252492314916404e-05
+      }
+    },
+    "proto_12": {
+      "x_s": {
+        "factor": 1.7185559931289214,
+        "p_obs": 0.7811968576417907,
+        "FE_vs_FV256": 0.011580850119637148,
+        "FE_vs_FV512": 0.006738709804009501,
+        "FE_vs_FVext_p1": 0.0018925162058066605
+      },
+      "eta": {
+        "factor": 1.719985243134112,
+        "p_obs": 0.7823961871665801,
+        "FE_vs_FV256": 0.0075135755117111454,
+        "FE_vs_FV512": 0.004368395334613514,
+        "FE_vs_FVext_p1": 0.0012245554893161243
+      }
+    },
+    "proto_00": {
+      "x_s": {
+        "factor": 1.728621819496221,
+        "p_obs": 0.7896222768373745,
+        "FE_vs_FV256": 0.004555065793915914,
+        "FE_vs_FV512": 0.0026350852121277833,
+        "FE_vs_FVext_p1": 0.000715922689490344
+      },
+      "eta": {
+        "factor": 1.7100513398098585,
+        "p_obs": 0.7740396388990256,
+        "FE_vs_FV256": 0.0003153342778227813,
+        "FE_vs_FV512": 0.00018440047411549847,
+        "FE_vs_FVext_p1": 6.120554793514284e-05
+      }
+    },
+    "test_06": {
+      "x_s": {
+        "factor": 1.720169846188389,
+        "p_obs": 0.7825510208320857,
+        "FE_vs_FV256": 0.01203110362084316,
+        "FE_vs_FV512": 0.006994137031004287,
+        "FE_vs_FVext_p1": 0.0019482213424998627,
+        "FE_vs_FVext_p1_recomputed": 0.0019482213424998627,
+        "FE_vs_FVext_pobs": 0.00010511996176243377
+      },
+      "eta": {
+        "factor": 1.7212025314356842,
+        "p_obs": 0.7834168672249251,
+        "FE_vs_FV256": 0.0030738187147563373,
+        "FE_vs_FV512": 0.001785855329989791,
+        "FE_vs_FVext_p1": 0.0005058417044109738,
+        "FE_vs_FVext_p1_recomputed": 0.0005058417044109738,
+        "FE_vs_FVext_pobs": 0.00011437884821890602
+      }
+    }
+  }
+}

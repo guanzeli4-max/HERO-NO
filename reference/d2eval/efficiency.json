@@ -1,0 +1,477 @@
+{
+  "hardware": {
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpu_threads_logical": 32,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "torch": "2.4.1+cu121",
+    "cuda": "12.1",
+    "os": "Windows-10-10.0.26200-SP0"
+  },
+  "resolution": 64,
+  "reps": 200,
+  "gpu_state_before": {
+    "fields": "utilization.gpu,memory.used,clocks.sm,clocks.mem,power.draw,pstate,temperature.gpu",
+    "raw": "13 %, 951 MiB, 210 MHz, 405 MHz, 3.56 W, P8, 60"
+  },
+  "models": {
+    "heronet": {
+      "parameters": 126108,
+      "members": 1,
+      "cpu_percent_b1": 12.9,
+      "baseline_mem_mb": 0.8291015625,
+      "latency_b1": {
+        "median_ms": 8.362300000044343,
+        "p90_ms": 8.839079999847854
+      },
+      "peak_mem_mb_b1": 13.64599609375,
+      "cpu_percent_b64": 9.5,
+      "latency_b64": {
+        "median_ms": 21.903800000018236,
+        "p90_ms": 22.311969999873327
+      },
+      "throughput_b64_per_s": 2921.8674385242157,
+      "peak_mem_mb_b64": 310.990234375
+    },
+    "prior": {
+      "parameters": 0,
+      "members": 1,
+      "cpu_percent_b1": 8.3,
+      "baseline_mem_mb": 8.125,
+      "latency_b1": {
+        "median_ms": 6.660650000071655,
+        "p90_ms": 16.950470000074347
+      },
+      "peak_mem_mb_b1": 9.39892578125,
+      "cpu_percent_b64": 10.0,
+      "latency_b64": {
+        "median_ms": 6.40849999990678,
+        "p90_ms": 7.642750000036358
+      },
+      "throughput_b64_per_s": 9986.736365909488,
+      "peak_mem_mb_b64": 40.48046875
+    },
+    "mlp": {
+      "parameters": 201731,
+      "members": 1,
+      "cpu_percent_b1": 6.4,
+      "baseline_mem_mb": 8.89501953125,
+      "latency_b1": {
+        "median_ms": 0.386849999927108,
+        "p90_ms": 0.49211999998988176
+      },
+      "peak_mem_mb_b1": 18.14892578125,
+      "cpu_percent_b64": 11.0,
+      "latency_b64": {
+        "median_ms": 32.91879999994762,
+        "p90_ms": 33.91940000003615
+      },
+      "throughput_b64_per_s": 1944.1777950624514,
+      "peak_mem_mb_b64": 552.89892578125
+    },
+    "unet": {
+      "parameters": 7765987,
+      "members": 1,
+      "cpu_percent_b1": 5.3,
+      "baseline_mem_mb": 39.16748046875,
+      "latency_b1": {
+        "median_ms": 2.1064999999680367,
+        "p90_ms": 2.153550000002724
+      },
+      "peak_mem_mb_b1": 50.09423828125,
+      "cpu_percent_b64": 9.4,
+      "latency_b64": {
+        "median_ms": 18.42850000002727,
+        "p90_ms": 18.97227999986626
+      },
+      "throughput_b64_per_s": 3472.8816778308214,
+      "peak_mem_mb_b64": 261.1953125
+    },
+    "deeponet": {
+      "parameters": 366083,
+      "members": 1,
+      "cpu_percent_b1": 4.3,
+      "baseline_mem_mb": 9.52197265625,
+      "latency_b1": {
+        "median_ms": 0.5916499999329972,
+        "p90_ms": 0.6700399998408102
+      },
+      "peak_mem_mb_b1": 14.80908203125,
+      "cpu_percent_b64": 6.5,
+      "latency_b64": {
+        "median_ms": 0.9739500000023327,
+        "p90_ms": 1.2214599999879283
+      },
+      "throughput_b64_per_s": 65711.79218629982,
+      "peak_mem_mb_b64": 33.654296875
+    },
+    "fno": {
+      "parameters": 2411971,
+      "members": 1,
+      "cpu_percent_b1": 4.3,
+      "baseline_mem_mb": 26.3310546875,
+      "latency_b1": {
+        "median_ms": 2.6351500000600936,
+        "p90_ms": 2.7914300000020376
+      },
+      "peak_mem_mb_b1": 37.1318359375,
+      "cpu_percent_b64": 8.3,
+      "latency_b64": {
+        "median_ms": 60.38929999999709,
+        "p90_ms": 60.595640000133244
+      },
+      "throughput_b64_per_s": 1059.79039333132,
+      "peak_mem_mb_b64": 562.3662109375
+    },
+    "lno": {
+      "parameters": 1026691,
+      "members": 1,
+      "cpu_percent_b1": 4.7,
+      "baseline_mem_mb": 12.0419921875,
+      "latency_b1": {
+        "median_ms": 3.4192499999790016,
+        "p90_ms": 3.616550000015195
+      },
+      "peak_mem_mb_b1": 86.7021484375,
+      "cpu_percent_b64": 5.0,
+      "latency_b64": {
+        "median_ms": 224.7151000001395,
+        "p90_ms": 229.25762999993822
+      },
+      "throughput_b64_per_s": 284.80507095411156,
+      "peak_mem_mb_b64": 6556.0771484375
+    },
+    "pinn": {
+      "parameters": 201731,
+      "members": 1,
+      "cpu_percent_b1": 8.4,
+      "baseline_mem_mb": 8.89501953125,
+      "latency_b1": {
+        "median_ms": 0.4249500000241824,
+        "p90_ms": 0.4644300000563817
+      },
+      "peak_mem_mb_b1": 18.14892578125,
+      "cpu_percent_b64": 6.1,
+      "latency_b64": {
+        "median_ms": 32.04060000007303,
+        "p90_ms": 32.726219999949535
+      },
+      "throughput_b64_per_s": 1997.465715369067,
+      "peak_mem_mb_b64": 551.89892578125
+    },
+    "fno_res": {
+      "parameters": 2412355,
+      "members": 1,
+      "cpu_percent_b1": 0.9,
+      "baseline_mem_mb": 26.33349609375,
+      "latency_b1": {
+        "median_ms": 10.075850004795939,
+        "p90_ms": 10.765659999742638
+      },
+      "peak_mem_mb_b1": 37.43115234375,
+      "cpu_percent_b64": 0.4,
+      "latency_b64": {
+        "median_ms": 66.43739999708487,
+        "p90_ms": 67.51675999548752
+      },
+      "throughput_b64_per_s": 963.3128328743777,
+      "peak_mem_mb_b64": 581.36865234375
+    }
+  },
+  "conditions": "no other job of ours on the GPU; nvidia-smi before start (utilization.gpu,memory.used,clocks.sm,clocks.mem,power.draw,pstate,temperature.gpu): 13 %, 951 MiB, 210 MHz, 405 MHz, 3.56 W, P8, 60. CPU load (psutil.cpu_percent over 1 s) is listed per row; another unrelated CPU job may run occasionally.",
+  "heronet_ensemble5": {
+    "parameters": 126108,
+    "members": 5,
+    "cpu_percent_b1": 5.3,
+    "baseline_mem_mb": 12.2705078125,
+    "latency_b1": {
+      "median_ms": 40.95699999993485,
+      "p90_ms": 42.0787199999495
+    },
+    "peak_mem_mb_b1": 17.08740234375,
+    "cpu_percent_b64": 8.0,
+    "latency_b64": {
+      "median_ms": 109.92339999995693,
+      "p90_ms": 111.17898000009063
+    },
+    "throughput_b64_per_s": 582.223621176429,
+    "peak_mem_mb_b64": 313.431640625
+  },
+  "heronet_ensemble5_shared_prior": {
+    "parameters": 126108,
+    "members": 5,
+    "cpu_percent_b1": 5.2,
+    "baseline_mem_mb": 12.2705078125,
+    "latency_b1": {
+      "median_ms": 29.49199999989105,
+      "p90_ms": 30.26340999981585
+    },
+    "peak_mem_mb_b1": 17.08740234375,
+    "cpu_percent_b64": 7.9,
+    "latency_b64": {
+      "median_ms": 87.03729999990628,
+      "p90_ms": 87.72296999993614
+    },
+    "throughput_b64_per_s": 735.3169273411389,
+    "peak_mem_mb_b64": 313.431640625
+  },
+  "ensemble_estimate": {
+    "prior_ms": 6.660650000071655,
+    "shared_ms": 15.168899999935093
+  },
+  "gpu_state_after": {
+    "fields": "utilization.gpu,memory.used,clocks.sm,clocks.mem,power.draw,pstate,temperature.gpu",
+    "raw": "95 %, 1091 MiB, 2340 MHz, 8000 MHz, 57.34 W, P0, 77"
+  },
+  "solver": {
+    "env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "threadpool": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libopenblas",
+        "filepath": null,
+        "version": "0.3.23.dev",
+        "threading_layer": "pthreads",
+        "architecture": "Cooperlake"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libiomp",
+        "filepath": null,
+        "version": null
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libiomp",
+        "filepath": null,
+        "version": null
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "mkl",
+        "num_threads": 1,
+        "prefix": "mkl_rt",
+        "filepath": null,
+        "version": "2025.3-Product",
+        "threading_layer": "intel"
+      }
+    ],
+    "spec_verified_rows": [
+      5,
+      13,
+      32,
+      34,
+      37,
+      39,
+      41,
+      42
+    ],
+    "cpu_percent_before": 8.1,
+    "n64": {
+      "n": 64,
+      "wall_s": [
+        0.6085387999999057,
+        0.686276499999849,
+        0.693375099999912,
+        0.6930708999998387,
+        0.6734576000001198,
+        0.5425935000000663,
+        0.6418908999999076,
+        0.7329306999999972
+      ],
+      "fine_inputs_s": [
+        0.09569409999994605,
+        0.11178990000007616,
+        0.1003877000000557,
+        0.10944040000003952,
+        0.11742490000006,
+        0.12993460000006962,
+        0.11868700000013632,
+        0.09339240000008431
+      ],
+      "median_s": 0.6798670499999844,
+      "min_s": 0.5425935000000663,
+      "max_s": 0.7329306999999972,
+      "converged": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "n256": {
+      "n": 256,
+      "wall_s": [
+        23.332424100000253,
+        27.283941099999993,
+        28.077936899999713,
+        27.12403140000015,
+        26.328109799999766,
+        21.636277199999768,
+        26.940816699999687,
+        37.413872600000104
+      ],
+      "fine_inputs_s": [
+        0.08981829999993352,
+        0.0892730999999003,
+        0.08652740000025005,
+        0.09032439999964481,
+        0.0875303999996504,
+        0.09632880000026489,
+        0.08688840000013442,
+        0.08891840000023876
+      ],
+      "median_s": 27.032424049999918,
+      "min_s": 21.636277199999768,
+      "max_s": 37.413872600000104,
+      "converged": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "cpu_percent_after": 7.3,
+    "indices": [
+      5,
+      13,
+      32,
+      34,
+      37,
+      39,
+      41,
+      42
+    ],
+    "seeds": [
+      5000,
+      13000,
+      32000,
+      34000,
+      37000,
+      39000,
+      41000,
+      42000
+    ]
+  },
+  "speedup": {
+    "heronet": {
+      "vs_256": 3232.654180052925,
+      "vs_256_min": 2587.3596020096193,
+      "vs_256_max": 4474.112696244061,
+      "vs_64": 81.30144218652515,
+      "vs_64_min": 64.88567738507219,
+      "vs_64_max": 87.64702294776684
+    },
+    "prior": {
+      "vs_256": 4058.526427557236,
+      "vs_256_min": 3248.373236811273,
+      "vs_256_max": 5617.150368146894,
+      "vs_64": 102.07217763921996,
+      "vs_64_min": 81.46254494594808,
+      "vs_64_max": 110.03891511971239
+    },
+    "mlp": {
+      "vs_256": 69878.30956467232,
+      "vs_256_min": 55929.37108459757,
+      "vs_256_max": 96714.15951156725,
+      "vs_64": 1757.4435831151297,
+      "vs_64_min": 1402.5940289577466,
+      "vs_64_max": 1894.6121239190882
+    },
+    "unet": {
+      "vs_256": 12832.862117450793,
+      "vs_256_min": 10271.197341717574,
+      "vs_256_max": 17761.1548068207,
+      "vs_64": 322.74723475447445,
+      "vs_64_min": 257.5805839108946,
+      "vs_64_max": 347.9376691246705
+    },
+    "deeponet": {
+      "vs_256": 45689.89107252813,
+      "vs_256_min": 36569.385958674924,
+      "vs_256_max": 63236.495570416846,
+      "vs_64": 1149.1034396636146,
+      "vs_64_min": 917.0852701115755,
+      "vs_64_max": 1238.7910083376992
+    },
+    "fno": {
+      "vs_256": 10258.40048930173,
+      "vs_256_min": 8210.643492592968,
+      "vs_256_max": 14198.00489503326,
+      "vs_64": 257.9993738437965,
+      "vs_64_min": 205.90611539672986,
+      "vs_64_max": 278.1362351225862
+    },
+    "lno": {
+      "vs_256": 7905.951319782388,
+      "vs_256_min": 6327.784514186632,
+      "vs_256_max": 10942.128420042369,
+      "vs_64": 198.83513928614744,
+      "vs_64_min": 158.687870147956,
+      "vs_64_max": 214.35422973005726
+    },
+    "pinn": {
+      "vs_256": 63613.187547856454,
+      "vs_256_min": 50914.877512103834,
+      "vs_256_max": 88042.99940668553,
+      "vs_64": 1599.875397014462,
+      "vs_64_min": 1276.8408047280604,
+      "vs_64_max": 1724.7457346941728
+    },
+    "fno_res": {
+      "vs_256": 2682.8926628654585,
+      "vs_256_min": 2147.340143978052,
+      "vs_256_max": 3713.2224658159575,
+      "vs_64": 67.4749077920353,
+      "vs_64_min": 53.85089096620144,
+      "vs_64_max": 72.74132699981979
+    },
+    "heronet 5-member ensemble (independent)": {
+      "vs_256": 660.0196315658598,
+      "vs_256_min": 528.2681153413137,
+      "vs_256_max": 913.4915301428234,
+      "vs_64": 16.59953243648377,
+      "vs_64_min": 13.247881924968368,
+      "vs_64_max": 17.89512659621464
+    },
+    "heronet 5-member, shared prior (timing-only)": {
+      "vs_256": 916.6019276447777,
+      "vs_256_min": 733.6320764980231,
+      "vs_256_max": 1268.610897875299,
+      "vs_64": 23.052592228485555,
+      "vs_64_min": 18.39798928530011,
+      "vs_64_max": 24.85184795886019
+    }
+  },
+  "merged": {
+    "fno_res": {
+      "hardware": {
+        "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "torch": "2.4.1+cu121",
+        "cuda": "12.1"
+      },
+      "gpu_state_before": {
+        "fields": "utilization.gpu,memory.used,clocks.sm,clocks.mem,power.draw,pstate,temperature.gpu",
+        "raw": "43 %, 2880 MiB, 2505 MHz, 8000 MHz, 60.01 W, P0, 62"
+      },
+      "conditions": "measured separately and merged; nvidia-smi before start (utilization.gpu,memory.used,clocks.sm,clocks.mem,power.draw,pstate,temperature.gpu): 43 %, 2880 MiB, 2505 MHz, 8000 MHz, 60.01 W, P0, 62; reps 200; CPU load per row as in the table"
+    }
+  }
+}

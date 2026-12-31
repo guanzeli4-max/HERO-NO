@@ -1,0 +1,92 @@
+[
+ {
+  "model": "heronet",
+  "tag": "n120",
+  "seeds": [
+   3,
+   4
+  ],
+  "n_train": 120,
+  "epochs": 1200
+ },
+ {
+  "model": "heronet",
+  "tag": "n240",
+  "seeds": [
+   3,
+   4
+  ],
+  "n_train": 240,
+  "epochs": 600
+ },
+ {
+  "model": "heronet",
+  "tag": "n480",
+  "seeds": [
+   3,
+   4
+  ],
+  "n_train": 480,
+  "epochs": 300
+ },
+ {
+  "model": "fno",
+  "tag": "n120",
+  "seeds": [
+   3,
+   4
+  ],
+  "n_train": 120,
+  "epochs": 800
+ },
+ {
+  "model": "fno",
+  "tag": "n240",
+  "seeds": [
+   3,
+   4
+  ],
+  "n_train": 240,
+  "epochs": 400
+ },
+ {
+  "model": "fno",
+  "tag": "n480",
+  "seeds": [
+   3,
+   4
+  ],
+  "n_train": 480,
+  "epochs": 200
+ },
+ {
+  "model": "unet",
+  "tag": "n120",
+  "seeds": [
+   3,
+   4
+  ],
+  "n_train": 120,
+  "epochs": 800
+ },
+ {
+  "model": "unet",
+  "tag": "n240",
+  "seeds": [
+   3,
+   4
+  ],
+  "n_train": 240,
+  "epochs": 400
+ },
+ {
+  "model": "unet",
+  "tag": "n480",
+  "seeds": [
+   3,
+   4
+  ],
+  "n_train": 480,
+  "epochs": 200
+ }
+]

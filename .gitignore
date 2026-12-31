@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pt
+*.h5
+*.npz
+outputs/*
+!outputs/d2eval/
+outputs/d2eval/*
+!outputs/d2eval/r2_freeze_manifest.json
+.env
+*.zip

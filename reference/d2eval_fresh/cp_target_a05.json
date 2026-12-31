@@ -1,0 +1,3743 @@
+{
+  "profile": "fresh",
+  "runs": {
+    "heronet": "heronet",
+    "prior": "prior",
+    "mlp": "mlp",
+    "unet": "unet__b18k",
+    "deeponet": "deeponet__b18k",
+    "fno": "fno__b18k",
+    "lno": "lno__b18k",
+    "pinn": "pinn",
+    "fno_res": "fno_res"
+  },
+  "K": 50,
+  "seed": 0,
+  "c_f": [
+    0.14968879255574072,
+    0.0757318106837553,
+    1.7865141041826544
+  ],
+  "fields": [
+    "x_h2",
+    "eta",
+    "jt"
+  ],
+  "scores": [
+    "x_h2",
+    "eta",
+    "jt",
+    "joint_max"
+  ],
+  "models_seeds": {
+    "heronet": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fno": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fno_res": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "residual": "|ensemble mean - y|",
+  "joint_max": "max_f sup_x r_f / c_f; half-width per field = q * c_f",
+  "res128_setup": {
+    "pool": "cal_res128 then test_res128_cpu",
+    "n_pool": 640,
+    "n_cal": 320,
+    "repartitions": "repartitions(N, n_cal, K=50, seed=0) (identical to Task 6)",
+    "inference": "both parts: scripts/d2_predict.py, CPU, same best.pt checkpoints",
+    "joint_max_argmax_share": {
+      "heronet": {
+        "x_h2": 0.0765625,
+        "eta": 0.053125,
+        "jt": 0.8703125
+      },
+      "fno": {
+        "x_h2": 0.065625,
+        "eta": 0.0625,
+        "jt": 0.871875
+      },
+      "fno_res": {
+        "x_h2": 0.1125,
+        "eta": 0.05,
+        "jt": 0.8375
+      }
+    },
+    "label": "split-CP guarantee (exchangeable cal/test at 128\u00b2)"
+  },
+  "fewshot_setup": {
+    "sets": {
+      "ood_epstau": 200,
+      "ood_T": 200,
+      "ood_rib": 200
+    },
+    "ks": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "shift_variable": {
+      "ood_epstau": "eps_tau_mean < 0.03 (ID >= 0.03)",
+      "ood_T": "T > 1123 K (ID <= 1123 K)",
+      "ood_rib": "rib_frac outside [0.3125, 0.6875] (ID inside)"
+    },
+    "population": "converged samples of each OOD set",
+    "joint_max_argmax_share": {
+      "heronet": {
+        "ood_epstau": {
+          "x_h2": 0.21,
+          "eta": 0.045,
+          "jt": 0.745
+        },
+        "ood_T": {
+          "x_h2": 0.05,
+          "eta": 0.015,
+          "jt": 0.935
+        },
+        "ood_rib": {
+          "x_h2": 0.125,
+          "eta": 0.11,
+          "jt": 0.765
+        }
+      },
+      "fno": {
+        "ood_epstau": {
+          "x_h2": 0.275,
+          "eta": 0.055,
+          "jt": 0.67
+        },
+        "ood_T": {
+          "x_h2": 0.06,
+          "eta": 0.07,
+          "jt": 0.87
+        },
+        "ood_rib": {
+          "x_h2": 0.24,
+          "eta": 0.08,
+          "jt": 0.68
+        }
+      },
+      "fno_res": {
+        "ood_epstau": {
+          "x_h2": 0.23,
+          "eta": 0.045,
+          "jt": 0.725
+        },
+        "ood_T": {
+          "x_h2": 0.085,
+          "eta": 0.04,
+          "jt": 0.875
+        },
+        "ood_rib": {
+          "x_h2": 0.24,
+          "eta": 0.07,
+          "jt": 0.69
+        }
+      }
+    },
+    "splits": "rows of repartitions(N, k, K=50, seed=0); row[:k] = cal; nested in k; shared by all 3 models",
+    "label": "guarantee within the target distribution given k labelled target samples",
+    "id_calibrated": {
+      "calibrator": "fixed full in-distribution cal split, 64\u00b2",
+      "label": "empirical coverage under shift (no distribution-free guarantee)"
+    }
+  },
+  "half_width": "hw_mean_finite = mean over splits with a finite threshold; n_inf = splits with threshold +inf (coverage 1 by construction in those splits, counted in cov_mean)",
+  "footnote": "Why weighted conformal prediction cannot replace target calibration here: weighted CP (Tibshirani et al. 2019) reweights the calibration scores by the likelihood ratio dP_target/dP_cal of the inputs. The OOD sets are drawn outside the support of the in-distribution design by construction (shifted variable listed per set), so P_target is not absolutely continuous with respect to P_cal: the ratio is zero at every calibration point and unbounded at the test point, all normalized weight falls on the test point's +\u221e atom, and the weighted quantile is +\u221e. The non-exchangeable bound of Barber et al. (2023) loses a term \u03a3_i w\u0303_i d_TV(Z, Z^i); at the data level the supports are disjoint, so d_TV = 1 and the bound is vacuous, and the score-level total-variation distances cannot be estimated without target labels. A guarantee under this shift therefore needs labelled samples from the target distribution, which is what the few-shot rows use.",
+  "alpha": 0.05,
+  "res128": {
+    "heronet": {
+      "x_h2": {
+        "cov_mean": 0.946,
+        "cov_std": 0.018558116795073576,
+        "frac_ge_target": 0.54,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": 0.03290062946081162,
+        "hw_std_finite": 0.002433415128378918
+      },
+      "eta": {
+        "cov_mean": 0.9494375,
+        "cov_std": 0.01570375560339056,
+        "frac_ge_target": 0.58,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": 0.022552940964698783,
+        "hw_std_finite": 0.0019544258995191684
+      },
+      "jt": {
+        "cov_mean": 0.9510000000000001,
+        "cov_std": 0.01790662786312855,
+        "frac_ge_target": 0.6,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": 2.6913936119079587,
+        "hw_std_finite": 0.20100740869017314
+      },
+      "joint_max": {
+        "cov_mean": 0.9510000000000001,
+        "cov_std": 0.01790662786312855,
+        "frac_ge_target": 0.6,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": [
+          0.22550701341540957,
+          0.11409040153407196,
+          2.6913936119079587
+        ],
+        "hw_std_finite": [
+          0.0168420480035091,
+          0.008520870328040827,
+          0.20100740869017314
+        ]
+      },
+      "fixed_64_calibrator_on_test_res128_cpu": {
+        "x_h2": {
+          "cov": 0.921875,
+          "hw": 0.029269534349441517,
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        },
+        "eta": {
+          "cov": 0.8875,
+          "hw": 0.016297185420990012,
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        },
+        "jt": {
+          "cov": 0.84375,
+          "hw": 1.402517700195311,
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        },
+        "joint_max": {
+          "cov": 0.84375,
+          "hw": [
+            0.11751442688796479,
+            0.059453885476264706,
+            1.402517700195311
+          ],
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        }
+      }
+    },
+    "fno": {
+      "x_h2": {
+        "cov_mean": 0.9476875,
+        "cov_std": 0.019074676188173503,
+        "frac_ge_target": 0.54,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": 0.03929498636722565,
+        "hw_std_finite": 0.0024573270721874366
+      },
+      "eta": {
+        "cov_mean": 0.9486249999999999,
+        "cov_std": 0.02037162705272974,
+        "frac_ge_target": 0.58,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": 0.017562711596488957,
+        "hw_std_finite": 0.0009532777898126416
+      },
+      "jt": {
+        "cov_mean": 0.9501250000000002,
+        "cov_std": 0.0171623772793151,
+        "frac_ge_target": 0.5,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": 4.048721549987793,
+        "hw_std_finite": 0.4437228377017083
+      },
+      "joint_max": {
+        "cov_mean": 0.9501250000000002,
+        "cov_std": 0.0171623772793151,
+        "frac_ge_target": 0.5,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": [
+          0.33923507169250827,
+          0.1716286556132149,
+          4.048721549987793
+        ],
+        "hw_std_finite": [
+          0.037178735756672646,
+          0.018809778138448308,
+          0.44372283770170823
+        ]
+      },
+      "fixed_64_calibrator_on_test_res128_cpu": {
+        "x_h2": {
+          "cov": 0.878125,
+          "hw": 0.02728459835052488,
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        },
+        "eta": {
+          "cov": 0.85,
+          "hw": 0.01289080679416657,
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        },
+        "jt": {
+          "cov": 0.73125,
+          "hw": 1.1706909179687486,
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        },
+        "joint_max": {
+          "cov": 0.73125,
+          "hw": [
+            0.09809007919749235,
+            0.04962655641017904,
+            1.1706909179687486
+          ],
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        }
+      }
+    },
+    "fno_res": {
+      "x_h2": {
+        "cov_mean": 0.9476875,
+        "cov_std": 0.016364027909985233,
+        "frac_ge_target": 0.48,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": 0.019528386592864988,
+        "hw_std_finite": 0.0011519285193048146
+      },
+      "eta": {
+        "cov_mean": 0.950625,
+        "cov_std": 0.013932577262792168,
+        "frac_ge_target": 0.56,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": 0.00932648056745529,
+        "hw_std_finite": 0.00038929851605439426
+      },
+      "jt": {
+        "cov_mean": 0.9513124999999998,
+        "cov_std": 0.014522178016287184,
+        "frac_ge_target": 0.62,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": 2.1854667167663577,
+        "hw_std_finite": 0.2506732594646889
+      },
+      "joint_max": {
+        "cov_mean": 0.9513124999999998,
+        "cov_std": 0.014522178016287184,
+        "frac_ge_target": 0.62,
+        "n_rep": 50,
+        "n_inf": 0,
+        "n_test": 320,
+        "hw_mean_finite": [
+          0.18311631194940067,
+          0.09264374194544633,
+          2.1854667167663577
+        ],
+        "hw_std_finite": [
+          0.02100346000483901,
+          0.01062624682604731,
+          0.2506732594646889
+        ]
+      },
+      "fixed_64_calibrator_on_test_res128_cpu": {
+        "x_h2": {
+          "cov": 0.89375,
+          "hw": 0.015764886140823386,
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        },
+        "eta": {
+          "cov": 0.884375,
+          "hw": 0.0067330896854400635,
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        },
+        "jt": {
+          "cov": 0.83125,
+          "hw": 0.6618057250976577,
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        },
+        "joint_max": {
+          "cov": 0.83125,
+          "hw": [
+            0.05545150730375447,
+            0.02805449213369151,
+            0.6618057250976577
+          ],
+          "n_test": 320,
+          "label": "empirical coverage under shift (no distribution-free guarantee)"
+        }
+      }
+    }
+  },
+  "fewshot": {
+    "heronet": {
+      "ood_epstau": {
+        "10": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "eta": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "jt": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "joint_max": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6353684210526316,
+              "cov_std": 0.009333004901764155,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.8211578947368422,
+              "cov_std": 0.00587140541514427,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.8305263157894737,
+              "cov_std": 0.005626552461314201,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.8305263157894737,
+              "cov_std": 0.005626552461314201,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        },
+        "20": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9693333333333334,
+              "cov_std": 0.03088596863795862,
+              "frac_ge_target": 0.9,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.09700205463171004,
+              "hw_std_finite": 0.030223275858980596
+            },
+            "eta": {
+              "cov_mean": 0.9643333333333334,
+              "cov_std": 0.0386873625120735,
+              "frac_ge_target": 0.74,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.08442985898256301,
+              "hw_std_finite": 0.09942496123607727
+            },
+            "jt": {
+              "cov_mean": 0.9593333333333334,
+              "cov_std": 0.03086964930434655,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 3.1962839460372923,
+              "hw_std_finite": 1.1312585996830633
+            },
+            "joint_max": {
+              "cov_mean": 0.9616666666666667,
+              "cov_std": 0.032223590556606015,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": [
+                0.3138386806439162,
+                0.1587799002314358,
+                3.7456192934394124
+              ],
+              "hw_std_finite": [
+                0.13789505993296364,
+                0.06976502645767245,
+                1.6457576099133564
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6341111111111111,
+              "cov_std": 0.013185594955712268,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.8218888888888888,
+              "cov_std": 0.00893764970574113,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.8305555555555556,
+              "cov_std": 0.008712102539722296,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.8305555555555556,
+              "cov_std": 0.008712102539722296,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        },
+        "50": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9643999999999999,
+              "cov_std": 0.026687406900537,
+              "frac_ge_target": 0.76,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.08540698982775209,
+              "hw_std_finite": 0.015758392437257285
+            },
+            "eta": {
+              "cov_mean": 0.9623999999999999,
+              "cov_std": 0.024642937658023518,
+              "frac_ge_target": 0.64,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.03416894686222077,
+              "hw_std_finite": 0.0312639009560018
+            },
+            "jt": {
+              "cov_mean": 0.9617333333333333,
+              "cov_std": 0.02662615971093805,
+              "frac_ge_target": 0.72,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 3.13957180583477,
+              "hw_std_finite": 0.9083122257041211
+            },
+            "joint_max": {
+              "cov_mean": 0.9620000000000001,
+              "cov_std": 0.025811105205462193,
+              "frac_ge_target": 0.78,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": [
+                0.28348775483308664,
+                0.1434245050255688,
+                3.3833853805974927
+              ],
+              "hw_std_finite": [
+                0.09006842557997155,
+                0.045568174063975474,
+                1.0749536414372922
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6345333333333333,
+              "cov_std": 0.02211862473325823,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.8209333333333335,
+              "cov_std": 0.014254569224082933,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.8288,
+              "cov_std": 0.013830197989082933,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.8288,
+              "cov_std": 0.013830197989082933,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        },
+        "100": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9461999999999999,
+              "cov_std": 0.02546626419883562,
+              "frac_ge_target": 0.48,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.07690128067135811,
+              "hw_std_finite": 0.0032085977845544796
+            },
+            "eta": {
+              "cov_mean": 0.9441999999999999,
+              "cov_std": 0.029835603987620588,
+              "frac_ge_target": 0.56,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.02638218808174135,
+              "hw_std_finite": 0.002769653014211512
+            },
+            "jt": {
+              "cov_mean": 0.9506,
+              "cov_std": 0.03086573954323822,
+              "frac_ge_target": 0.56,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 2.567305991888046,
+              "hw_std_finite": 0.3755545337598101
+            },
+            "joint_max": {
+              "cov_mean": 0.9482,
+              "cov_std": 0.028904487329048087,
+              "frac_ge_target": 0.56,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": [
+                0.2190542535507768,
+                0.11082576708741407,
+                2.614380855560304
+              ],
+              "hw_std_finite": [
+                0.03547686065937699,
+                0.017948751200658048,
+                0.42341120439259666
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6308,
+              "cov_std": 0.04119837524040214,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.8173999999999999,
+              "cov_std": 0.02497427247617605,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.8288,
+              "cov_std": 0.027078118283882232,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.8288,
+              "cov_std": 0.027078118283882232,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        }
+      },
+      "ood_T": {
+        "10": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "eta": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "jt": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "joint_max": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9448421052631579,
+              "cov_std": 0.0038690767910581915,
+              "frac_ge_target": 0.1,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.9508421052631577,
+              "cov_std": 0.003623092873129863,
+              "frac_ge_target": 0.56,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.9038947368421053,
+              "cov_std": 0.0040920495711843,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.9038947368421053,
+              "cov_std": 0.0040920495711843,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        },
+        "20": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9594444444444445,
+              "cov_std": 0.03272787238177026,
+              "frac_ge_target": 0.66,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.04171251845359802,
+              "hw_std_finite": 0.013710243664071628
+            },
+            "eta": {
+              "cov_mean": 0.9613333333333334,
+              "cov_std": 0.03237394882244482,
+              "frac_ge_target": 0.72,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.01929073178768158,
+              "hw_std_finite": 0.0050475093866746415
+            },
+            "jt": {
+              "cov_mean": 0.9568888888888888,
+              "cov_std": 0.03871128866354673,
+              "frac_ge_target": 0.74,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 2.8203938579559327,
+              "hw_std_finite": 2.0892728786869452
+            },
+            "joint_max": {
+              "cov_mean": 0.9568888888888888,
+              "cov_std": 0.03871128866354673,
+              "frac_ge_target": 0.74,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": [
+                0.23631571121695813,
+                0.11955882867326469,
+                2.8203938579559327
+              ],
+              "hw_std_finite": [
+                0.1750564038637618,
+                0.08856600557755644,
+                2.0892728786869452
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9446666666666667,
+              "cov_std": 0.005378118840030928,
+              "frac_ge_target": 0.26,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.9503333333333335,
+              "cov_std": 0.004944896664585806,
+              "frac_ge_target": 0.72,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.9047777777777778,
+              "cov_std": 0.00604530639445777,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.9047777777777778,
+              "cov_std": 0.00604530639445777,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        },
+        "50": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9661333333333333,
+              "cov_std": 0.026932013168965544,
+              "frac_ge_target": 0.8,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.04120642912387847,
+              "hw_std_finite": 0.009080468086708302
+            },
+            "eta": {
+              "cov_mean": 0.9626666666666667,
+              "cov_std": 0.023367322183591048,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.018685379445552822,
+              "hw_std_finite": 0.002623569866832027
+            },
+            "jt": {
+              "cov_mean": 0.9595999999999999,
+              "cov_std": 0.028489087698868706,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 2.308033445358277,
+              "hw_std_finite": 0.5604259163166859
+            },
+            "joint_max": {
+              "cov_mean": 0.9595999999999999,
+              "cov_std": 0.028489087698868706,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": [
+                0.1933859569342777,
+                0.09783944695786047,
+                2.308033445358276
+              ],
+              "hw_std_finite": [
+                0.04695707609247757,
+                0.023756918177918866,
+                0.560425916316686
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9457333333333332,
+              "cov_std": 0.00851941892773288,
+              "frac_ge_target": 0.28,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.9505333333333332,
+              "cov_std": 0.00852793196400902,
+              "frac_ge_target": 0.48,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.9044,
+              "cov_std": 0.010133798771981822,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.9044,
+              "cov_std": 0.010133798771981822,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        },
+        "100": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9577999999999999,
+              "cov_std": 0.025337718918639847,
+              "frac_ge_target": 0.76,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.03576404923200607,
+              "hw_std_finite": 0.00408465980846178
+            },
+            "eta": {
+              "cov_mean": 0.9536000000000001,
+              "cov_std": 0.025214184540468802,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.01727549600601196,
+              "hw_std_finite": 0.0021530733343063557
+            },
+            "jt": {
+              "cov_mean": 0.9464000000000001,
+              "cov_std": 0.03595689028800561,
+              "frac_ge_target": 0.54,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 1.96704616355896,
+              "hw_std_finite": 0.4007056625974377
+            },
+            "joint_max": {
+              "cov_mean": 0.9464000000000001,
+              "cov_std": 0.03595689028800561,
+              "frac_ge_target": 0.54,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": [
+                0.16481524799338423,
+                0.08338471401713811,
+                1.9670461635589598
+              ],
+              "hw_std_finite": [
+                0.033574404290471795,
+                0.016986244501899138,
+                0.4007056625974376
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9491999999999998,
+              "cov_std": 0.015364948182569994,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.9516000000000001,
+              "cov_std": 0.013606721028332174,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.9013999999999999,
+              "cov_std": 0.021477087933946006,
+              "frac_ge_target": 0.02,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.9013999999999999,
+              "cov_std": 0.021477087933946006,
+              "frac_ge_target": 0.02,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        }
+      },
+      "ood_rib": {
+        "10": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "eta": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "jt": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "joint_max": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9347368421052632,
+              "cov_std": 0.0038338492583404444,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.9243157894736842,
+              "cov_std": 0.0031704012995952,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.9551578947368422,
+              "cov_std": 0.0032322083098052247,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.9449473684210525,
+              "cov_std": 0.003560132511804988,
+              "frac_ge_target": 0.1,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        },
+        "20": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9514444444444444,
+              "cov_std": 0.03882907612775829,
+              "frac_ge_target": 0.66,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.06337159676849842,
+              "hw_std_finite": 0.03876230181852592
+            },
+            "eta": {
+              "cov_mean": 0.9523333333333334,
+              "cov_std": 0.045232386161615665,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.024507840171456335,
+              "hw_std_finite": 0.011598447222120787
+            },
+            "jt": {
+              "cov_mean": 0.9586666666666668,
+              "cov_std": 0.03446967110741651,
+              "frac_ge_target": 0.7,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 1.8761823272705076,
+              "hw_std_finite": 0.920710610637785
+            },
+            "joint_max": {
+              "cov_mean": 0.9548888888888888,
+              "cov_std": 0.036605115657725285,
+              "frac_ge_target": 0.64,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": [
+                0.15920186227522135,
+                0.08054474278586174,
+                1.9000512163321595
+              ],
+              "hw_std_finite": [
+                0.07595659164601014,
+                0.03842859656027295,
+                0.9065309430611433
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9351111111111112,
+              "cov_std": 0.005661128412738713,
+              "frac_ge_target": 0.04,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.9240000000000004,
+              "cov_std": 0.005197049378966635,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.955,
+              "cov_std": 0.004524505655155335,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.9447777777777777,
+              "cov_std": 0.0049448966645857795,
+              "frac_ge_target": 0.3,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        },
+        "50": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9566666666666666,
+              "cov_std": 0.027147033930931857,
+              "frac_ge_target": 0.62,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.06321580511331558,
+              "hw_std_finite": 0.03271709241450881
+            },
+            "eta": {
+              "cov_mean": 0.9546666666666667,
+              "cov_std": 0.03226871304018555,
+              "frac_ge_target": 0.6,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.022733207762241362,
+              "hw_std_finite": 0.007036367815788698
+            },
+            "jt": {
+              "cov_mean": 0.96,
+              "cov_std": 0.030713362850661143,
+              "frac_ge_target": 0.7,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 1.6074513092041018,
+              "hw_std_finite": 0.3392032567179035
+            },
+            "joint_max": {
+              "cov_mean": 0.9597333333333333,
+              "cov_std": 0.028282988484983753,
+              "frac_ge_target": 0.64,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": [
+                0.1398046463198085,
+                0.07073114043496943,
+                1.6685482474421014
+              ],
+              "hw_std_finite": [
+                0.02552018936839612,
+                0.01291138846711767,
+                0.3045797716023023
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9345333333333334,
+              "cov_std": 0.009301208075047498,
+              "frac_ge_target": 0.08,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.9224000000000001,
+              "cov_std": 0.011800303620368411,
+              "frac_ge_target": 0.02,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.9549333333333333,
+              "cov_std": 0.007802552056481543,
+              "frac_ge_target": 0.7,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.9446666666666665,
+              "cov_std": 0.0086504295831357,
+              "frac_ge_target": 0.28,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        },
+        "100": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9392,
+              "cov_std": 0.03729857468415364,
+              "frac_ge_target": 0.52,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.04360833203792572,
+              "hw_std_finite": 0.01752476068363124
+            },
+            "eta": {
+              "cov_mean": 0.9440000000000001,
+              "cov_std": 0.030169588688489804,
+              "frac_ge_target": 0.5,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.019144027486443515,
+              "hw_std_finite": 0.0018864996702417699
+            },
+            "jt": {
+              "cov_mean": 0.9507999999999999,
+              "cov_std": 0.03544699981547616,
+              "frac_ge_target": 0.64,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 1.4322110099792476,
+              "hw_std_finite": 0.18155364583505207
+            },
+            "joint_max": {
+              "cov_mean": 0.9518,
+              "cov_std": 0.029533101456376915,
+              "frac_ge_target": 0.64,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": [
+                0.12678549642733672,
+                0.0641443828154706,
+                1.5131665751722303
+              ],
+              "hw_std_finite": [
+                0.013010375679505788,
+                0.006582318496008733,
+                0.15527695330628594
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9316,
+              "cov_std": 0.02013829735623551,
+              "frac_ge_target": 0.32,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.029269534349441517
+            },
+            "eta": {
+              "cov_mean": 0.9196000000000001,
+              "cov_std": 0.017374623766298006,
+              "frac_ge_target": 0.08,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.016297185420990012
+            },
+            "jt": {
+              "cov_mean": 0.9561999999999999,
+              "cov_std": 0.014967993062749943,
+              "frac_ge_target": 0.78,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 1.402517700195311
+            },
+            "joint_max": {
+              "cov_mean": 0.9448000000000001,
+              "cov_std": 0.016689236418868814,
+              "frac_ge_target": 0.52,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": [
+                0.11751442688796479,
+                0.059453885476264706,
+                1.402517700195311
+              ]
+            }
+          }
+        }
+      }
+    },
+    "fno": {
+      "ood_epstau": {
+        "10": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "eta": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "jt": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "joint_max": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6010526315789473,
+              "cov_std": 0.00908499697262751,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.7465263157894738,
+              "cov_std": 0.00885559811388599,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.8654736842105264,
+              "cov_std": 0.0058395452147210845,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8557894736842104,
+              "cov_std": 0.005726145192378897,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        },
+        "20": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9506666666666667,
+              "cov_std": 0.051221413070770425,
+              "frac_ge_target": 0.64,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.08295208644866943,
+              "hw_std_finite": 0.019845407937203505
+            },
+            "eta": {
+              "cov_mean": 0.9533333333333335,
+              "cov_std": 0.0510904029823209,
+              "frac_ge_target": 0.7,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.030744616687297825,
+              "hw_std_finite": 0.010899526205672494
+            },
+            "jt": {
+              "cov_mean": 0.9520000000000001,
+              "cov_std": 0.044028095201184836,
+              "frac_ge_target": 0.66,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 2.184954467773437,
+              "hw_std_finite": 0.6205423080268623
+            },
+            "joint_max": {
+              "cov_mean": 0.9530000000000003,
+              "cov_std": 0.04189408834725935,
+              "frac_ge_target": 0.66,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": [
+                0.1838377145146083,
+                0.09300871998797236,
+                2.194076552115635
+              ],
+              "hw_std_finite": [
+                0.05076952929244802,
+                0.025685746509360747,
+                0.6059269942330384
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6012222222222223,
+              "cov_std": 0.012103629968014574,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.7456666666666668,
+              "cov_std": 0.012462592047976858,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.8656666666666668,
+              "cov_std": 0.010206361549277882,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8557777777777776,
+              "cov_std": 0.010161210014780465,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        },
+        "50": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9626666666666667,
+              "cov_std": 0.02860315698605944,
+              "frac_ge_target": 0.8,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.083317911028862,
+              "hw_std_finite": 0.01128163182941068
+            },
+            "eta": {
+              "cov_mean": 0.9651999999999998,
+              "cov_std": 0.024551856361457704,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.028270696461200718,
+              "hw_std_finite": 0.003003591300749158
+            },
+            "jt": {
+              "cov_mean": 0.9650666666666666,
+              "cov_std": 0.023350236831576304,
+              "frac_ge_target": 0.74,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 2.243812870025635,
+              "hw_std_finite": 0.33203702838061366
+            },
+            "joint_max": {
+              "cov_mean": 0.9649333333333332,
+              "cov_std": 0.023821330406023192,
+              "frac_ge_target": 0.74,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": [
+                0.18800503083004408,
+                0.09511708364614256,
+                2.2438128700256343
+              ],
+              "hw_std_finite": [
+                0.027820783360022486,
+                0.014075324294638987,
+                0.3320370283806137
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.5998666666666668,
+              "cov_std": 0.020135144307433676,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.7449333333333334,
+              "cov_std": 0.01987763017580053,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.8665333333333334,
+              "cov_std": 0.015964245765370273,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8566666666666669,
+              "cov_std": 0.01577908716741037,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        },
+        "100": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9442000000000002,
+              "cov_std": 0.03574798410186144,
+              "frac_ge_target": 0.52,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.07349244529008865,
+              "hw_std_finite": 0.007407132517369529
+            },
+            "eta": {
+              "cov_mean": 0.9448000000000001,
+              "cov_std": 0.029501988864121937,
+              "frac_ge_target": 0.54,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.026172328889369968,
+              "hw_std_finite": 0.0017247696212152447
+            },
+            "jt": {
+              "cov_mean": 0.9525999999999999,
+              "cov_std": 0.03029177836863814,
+              "frac_ge_target": 0.74,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 2.005106241226196,
+              "hw_std_finite": 0.2147686604880375
+            },
+            "joint_max": {
+              "cov_mean": 0.9524000000000001,
+              "cov_std": 0.031138925046655417,
+              "frac_ge_target": 0.74,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": [
+                0.168045971707412,
+                0.08501922888297996,
+                2.0056043841396947
+              ],
+              "hw_std_finite": [
+                0.017854979730180354,
+                0.009033341251548819,
+                0.2130966024459342
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.5967999999999999,
+              "cov_std": 0.030801537199911806,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.7463999999999998,
+              "cov_std": 0.03421182514265846,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.8698,
+              "cov_std": 0.024618725244274157,
+              "frac_ge_target": 0.02,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8590000000000001,
+              "cov_std": 0.022968478844019338,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        }
+      },
+      "ood_T": {
+        "10": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "eta": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "jt": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "joint_max": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9349473684210529,
+              "cov_std": 0.003321913087875878,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.9206315789473684,
+              "cov_std": 0.0044911833152084584,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.879578947368421,
+              "cov_std": 0.00527817406760426,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.879578947368421,
+              "cov_std": 0.00527817406760426,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        },
+        "20": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9484444444444445,
+              "cov_std": 0.05020793246829872,
+              "frac_ge_target": 0.62,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.0365144740343094,
+              "hw_std_finite": 0.012524765255345531
+            },
+            "eta": {
+              "cov_mean": 0.9622222222222223,
+              "cov_std": 0.03781310872879873,
+              "frac_ge_target": 0.74,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.018946354448795315,
+              "hw_std_finite": 0.005571530066143354
+            },
+            "jt": {
+              "cov_mean": 0.9438888888888889,
+              "cov_std": 0.05543353947807929,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 2.5532015686035163,
+              "hw_std_finite": 1.5125884424329872
+            },
+            "joint_max": {
+              "cov_mean": 0.9438888888888889,
+              "cov_std": 0.05543353947807929,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": [
+                0.21392815151075276,
+                0.10823232650570751,
+                2.5532015686035163
+              ],
+              "hw_std_finite": [
+                0.12673705572850782,
+                0.06411987529042172,
+                1.5125884424329872
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9344444444444445,
+              "cov_std": 0.0050194883494736,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.9215555555555557,
+              "cov_std": 0.0063133910480480645,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.8796666666666666,
+              "cov_std": 0.009228899585191061,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8796666666666666,
+              "cov_std": 0.009228899585191061,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        },
+        "50": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9619999999999999,
+              "cov_std": 0.035385790863160564,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.03742710071802141,
+              "hw_std_finite": 0.00835216512364453
+            },
+            "eta": {
+              "cov_mean": 0.9686666666666665,
+              "cov_std": 0.02402757297436736,
+              "frac_ge_target": 0.82,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.017963243186473844,
+              "hw_std_finite": 0.003272048902762509
+            },
+            "jt": {
+              "cov_mean": 0.9557333333333333,
+              "cov_std": 0.03409364188868007,
+              "frac_ge_target": 0.64,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 2.279734661102296,
+              "hw_std_finite": 0.7834836151446161
+            },
+            "joint_max": {
+              "cov_mean": 0.9557333333333333,
+              "cov_std": 0.03409364188868007,
+              "frac_ge_target": 0.64,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": [
+                0.19101485287405467,
+                0.09663983808444784,
+                2.2797346611022955
+              ],
+              "hw_std_finite": [
+                0.0656466781110918,
+                0.03321251854493608,
+                0.7834836151446161
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9355999999999999,
+              "cov_std": 0.010485709960640941,
+              "frac_ge_target": 0.12,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.9228000000000001,
+              "cov_std": 0.010612960031721625,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.8810666666666667,
+              "cov_std": 0.015140161485133448,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8810666666666667,
+              "cov_std": 0.015140161485133448,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        },
+        "100": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9576,
+              "cov_std": 0.02737196539885139,
+              "frac_ge_target": 0.72,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.032551238417625444,
+              "hw_std_finite": 0.0030065029758260912
+            },
+            "eta": {
+              "cov_mean": 0.9573999999999999,
+              "cov_std": 0.02753921137696767,
+              "frac_ge_target": 0.72,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.01550076836347579,
+              "hw_std_finite": 0.0012650373845350977
+            },
+            "jt": {
+              "cov_mean": 0.9472,
+              "cov_std": 0.03568799031973115,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 1.906288516998291,
+              "hw_std_finite": 0.3009435739823686
+            },
+            "joint_max": {
+              "cov_mean": 0.9472,
+              "cov_std": 0.03568799031973115,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": [
+                0.15972447444119,
+                0.08080914712060461,
+                1.9062885169982906
+              ],
+              "hw_std_finite": [
+                0.025215518932295122,
+                0.012757247042139937,
+                0.3009435739823686
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9399999999999998,
+              "cov_std": 0.01726149424799222,
+              "frac_ge_target": 0.36,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.9239999999999999,
+              "cov_std": 0.016659862556700832,
+              "frac_ge_target": 0.08,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.8796,
+              "cov_std": 0.027845052321292398,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8796,
+              "cov_std": 0.027845052321292398,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        }
+      },
+      "ood_rib": {
+        "10": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "eta": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "jt": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "joint_max": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6837894736842105,
+              "cov_std": 0.007874302232532973,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.8190526315789474,
+              "cov_std": 0.006280783762543509,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.8942105263157895,
+              "cov_std": 0.004286373778568202,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8392631578947369,
+              "cov_std": 0.006034742161149178,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        },
+        "20": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9514444444444444,
+              "cov_std": 0.05066712913024412,
+              "frac_ge_target": 0.66,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.17214821350574494,
+              "hw_std_finite": 0.07376358933992064
+            },
+            "eta": {
+              "cov_mean": 0.9506666666666668,
+              "cov_std": 0.052807784762469195,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.032282849818468094,
+              "hw_std_finite": 0.013882728125420329
+            },
+            "jt": {
+              "cov_mean": 0.9505555555555556,
+              "cov_std": 0.07017641449176232,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 2.7301204643249513,
+              "hw_std_finite": 1.2356131974325832
+            },
+            "joint_max": {
+              "cov_mean": 0.9536666666666668,
+              "cov_std": 0.05072676647974471,
+              "frac_ge_target": 0.7,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": [
+                0.24613014002466463,
+                0.12452422689543059,
+                2.9375276472670806
+              ],
+              "hw_std_finite": [
+                0.09439338399895943,
+                0.04775629333870298,
+                1.1265713950687022
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6833333333333332,
+              "cov_std": 0.011610110189149035,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.8192222222222222,
+              "cov_std": 0.010299740583366936,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.894888888888889,
+              "cov_std": 0.0071727768429809755,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8398888888888888,
+              "cov_std": 0.00943677159309671,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        },
+        "50": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9632,
+              "cov_std": 0.02477069441068017,
+              "frac_ge_target": 0.66,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.16754157292842867,
+              "hw_std_finite": 0.052126414008550837
+            },
+            "eta": {
+              "cov_mean": 0.9586666666666666,
+              "cov_std": 0.02625533095636233,
+              "frac_ge_target": 0.64,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.029615319699049,
+              "hw_std_finite": 0.007631017257809195
+            },
+            "jt": {
+              "cov_mean": 0.9538666666666668,
+              "cov_std": 0.03470223188728909,
+              "frac_ge_target": 0.62,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 2.4170803737640374,
+              "hw_std_finite": 0.8010913604570785
+            },
+            "joint_max": {
+              "cov_mean": 0.9567999999999999,
+              "cov_std": 0.03173701459239817,
+              "frac_ge_target": 0.64,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": [
+                0.22702566547425854,
+                0.11485873073395127,
+                2.709518504734985
+              ],
+              "hw_std_finite": [
+                0.05847601535659353,
+                0.0295846766408837,
+                0.6979027915670721
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6838666666666667,
+              "cov_std": 0.018908539864796386,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.8174666666666666,
+              "cov_std": 0.015290979659816309,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.8928,
+              "cov_std": 0.012109852438287485,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8377333333333334,
+              "cov_std": 0.013100691505177602,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        },
+        "100": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9457999999999999,
+              "cov_std": 0.03493959802579418,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.1342519816160202,
+              "hw_std_finite": 0.021589825048687172
+            },
+            "eta": {
+              "cov_mean": 0.9455999999999999,
+              "cov_std": 0.03345176240743176,
+              "frac_ge_target": 0.54,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.025519272714853283,
+              "hw_std_finite": 0.0029050930234521535
+            },
+            "jt": {
+              "cov_mean": 0.946,
+              "cov_std": 0.03510915922127001,
+              "frac_ge_target": 0.6,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 2.0645740528106686,
+              "hw_std_finite": 0.3125639650638859
+            },
+            "joint_max": {
+              "cov_mean": 0.945,
+              "cov_std": 0.03604135946155102,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": [
+                0.19297944511941945,
+                0.09763378108750426,
+                2.303181785602315
+              ],
+              "hw_std_finite": [
+                0.018623043025656885,
+                0.009421926282485657,
+                0.22226332686695513
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6777999999999998,
+              "cov_std": 0.03877143909885107,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.02728459835052488
+            },
+            "eta": {
+              "cov_mean": 0.815,
+              "cov_std": 0.030921229745590504,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.01289080679416657
+            },
+            "jt": {
+              "cov_mean": 0.8914,
+              "cov_std": 0.022039852586639885,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 1.1706909179687486
+            },
+            "joint_max": {
+              "cov_mean": 0.8373999999999999,
+              "cov_std": 0.02812581064591375,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": [
+                0.09809007919749235,
+                0.04962655641017904,
+                1.1706909179687486
+              ]
+            }
+          }
+        }
+      }
+    },
+    "fno_res": {
+      "ood_epstau": {
+        "10": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "eta": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "jt": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "joint_max": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6811578947368422,
+              "cov_std": 0.007600310028756261,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.756421052631579,
+              "cov_std": 0.008239174455219682,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.8055789473684211,
+              "cov_std": 0.0075495611224428195,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.7906315789473685,
+              "cov_std": 0.007389107068734401,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        },
+        "20": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9455555555555557,
+              "cov_std": 0.05467557031634869,
+              "frac_ge_target": 0.6,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.0428063042461872,
+              "hw_std_finite": 0.014314284319097894
+            },
+            "eta": {
+              "cov_mean": 0.9582222222222222,
+              "cov_std": 0.046646686144830064,
+              "frac_ge_target": 0.7,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.019090580105781553,
+              "hw_std_finite": 0.006776321232375757
+            },
+            "jt": {
+              "cov_mean": 0.9472222222222223,
+              "cov_std": 0.04679512069367597,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 1.5478029861450195,
+              "hw_std_finite": 0.4495692819570014
+            },
+            "joint_max": {
+              "cov_mean": 0.9473333333333332,
+              "cov_std": 0.046457256096232476,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": [
+                0.12972413724541984,
+                0.0656311246503328,
+                1.5482388286054816
+              ],
+              "hw_std_finite": [
+                0.03759922544812417,
+                0.019022515813485803,
+                0.4487413213945462
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6814444444444444,
+              "cov_std": 0.011258098062411202,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.7533333333333334,
+              "cov_std": 0.010939721231817636,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.8047777777777777,
+              "cov_std": 0.010940296991468151,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.7901111111111111,
+              "cov_std": 0.011127538876192208,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        },
+        "50": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9634666666666668,
+              "cov_std": 0.027872075769661477,
+              "frac_ge_target": 0.76,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.04409482543170452,
+              "hw_std_finite": 0.008270281844830632
+            },
+            "eta": {
+              "cov_mean": 0.9558666666666666,
+              "cov_std": 0.02590371146329607,
+              "frac_ge_target": 0.62,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.016442568421363827,
+              "hw_std_finite": 0.003941599135807618
+            },
+            "jt": {
+              "cov_mean": 0.9568000000000001,
+              "cov_std": 0.03021435138271974,
+              "frac_ge_target": 0.62,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 1.607350919723511,
+              "hw_std_finite": 0.30243787259243904
+            },
+            "joint_max": {
+              "cov_mean": 0.9568000000000001,
+              "cov_std": 0.03021435138271974,
+              "frac_ge_target": 0.62,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": [
+                0.1346770326769121,
+                0.06813693509044662,
+                1.6073509197235114
+              ],
+              "hw_std_finite": [
+                0.02534072351597878,
+                0.012820591596307131,
+                0.3024378725924391
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6813333333333332,
+              "cov_std": 0.021966785894611044,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.7521333333333334,
+              "cov_std": 0.01955004045092115,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.8058666666666666,
+              "cov_std": 0.01669467035136033,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.7903999999999999,
+              "cov_std": 0.016722898337255588,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        },
+        "100": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9468000000000001,
+              "cov_std": 0.028243836242874035,
+              "frac_ge_target": 0.56,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.037666505575180045,
+              "hw_std_finite": 0.004205418544399843
+            },
+            "eta": {
+              "cov_mean": 0.9473999999999999,
+              "cov_std": 0.024892421598977137,
+              "frac_ge_target": 0.56,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.014486619293689725,
+              "hw_std_finite": 0.0013198457063669687
+            },
+            "jt": {
+              "cov_mean": 0.9503999999999998,
+              "cov_std": 0.025311125246114383,
+              "frac_ge_target": 0.6,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 1.479721197128296,
+              "hw_std_finite": 0.17428131297559407
+            },
+            "joint_max": {
+              "cov_mean": 0.9503999999999998,
+              "cov_std": 0.025311125246114383,
+              "frac_ge_target": 0.6,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": [
+                0.12398316856200069,
+                0.06272660557411563,
+                1.479721197128297
+              ],
+              "hw_std_finite": [
+                0.014602716677840777,
+                0.007387929022828781,
+                0.17428131297559413
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.6838000000000001,
+              "cov_std": 0.04346661867198218,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.7509999999999999,
+              "cov_std": 0.03137983233784116,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.8091999999999999,
+              "cov_std": 0.029955068393328343,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.7918,
+              "cov_std": 0.028691888919970363,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        }
+      },
+      "ood_T": {
+        "10": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "eta": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "jt": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "joint_max": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9149473684210528,
+              "cov_std": 0.0038865708220511192,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.9407368421052632,
+              "cov_std": 0.003805729544313894,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.8495789473684211,
+              "cov_std": 0.004522542328367703,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.8495789473684211,
+              "cov_std": 0.004522542328367703,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        },
+        "20": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9562222222222223,
+              "cov_std": 0.03762340072597039,
+              "frac_ge_target": 0.66,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.022398060083389282,
+              "hw_std_finite": 0.006380293953983201
+            },
+            "eta": {
+              "cov_mean": 0.9615555555555555,
+              "cov_std": 0.03203912322429575,
+              "frac_ge_target": 0.76,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.009204985857009886,
+              "hw_std_finite": 0.0033573887822595733
+            },
+            "jt": {
+              "cov_mean": 0.9627777777777778,
+              "cov_std": 0.03717896088213241,
+              "frac_ge_target": 0.72,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 1.6508308639526357,
+              "hw_std_finite": 0.5070263913395018
+            },
+            "joint_max": {
+              "cov_mean": 0.9627777777777778,
+              "cov_std": 0.03717896088213241,
+              "frac_ge_target": 0.72,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": [
+                0.1383201387328961,
+                0.06998008589300174,
+                1.6508308639526357
+              ],
+              "hw_std_finite": [
+                0.0424828262681014,
+                0.02149326814195973,
+                0.5070263913395018
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9142222222222223,
+              "cov_std": 0.0054014919133884435,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.9406666666666668,
+              "cov_std": 0.005316868007760059,
+              "frac_ge_target": 0.1,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.8508888888888889,
+              "cov_std": 0.006860375487293438,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.8508888888888889,
+              "cov_std": 0.006860375487293438,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        },
+        "50": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9644000000000001,
+              "cov_std": 0.03374198485492686,
+              "frac_ge_target": 0.76,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.022132519364357003,
+              "hw_std_finite": 0.003053773997700597
+            },
+            "eta": {
+              "cov_mean": 0.9658666666666665,
+              "cov_std": 0.02695894249593011,
+              "frac_ge_target": 0.8,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.008570963442325594,
+              "hw_std_finite": 0.0018043448920815228
+            },
+            "jt": {
+              "cov_mean": 0.9623999999999999,
+              "cov_std": 0.03467399190006414,
+              "frac_ge_target": 0.74,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 1.5843181648254392,
+              "hw_std_finite": 0.41463205465959846
+            },
+            "joint_max": {
+              "cov_mean": 0.9623999999999999,
+              "cov_std": 0.03467399190006414,
+              "frac_ge_target": 0.74,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": [
+                0.13274715971265577,
+                0.06716055755758402,
+                1.5843181648254392
+              ],
+              "hw_std_finite": [
+                0.03474127154752959,
+                0.017576595781348917,
+                0.41463205465959846
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9156,
+              "cov_std": 0.010826188119848522,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.9422666666666666,
+              "cov_std": 0.010043894592940745,
+              "frac_ge_target": 0.24,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.8509333333333333,
+              "cov_std": 0.014491220267893515,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.8509333333333333,
+              "cov_std": 0.014491220267893515,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        },
+        "100": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9562,
+              "cov_std": 0.02481688036438923,
+              "frac_ge_target": 0.66,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.02035199904441833,
+              "hw_std_finite": 0.0011665017953399167
+            },
+            "eta": {
+              "cov_mean": 0.9596000000000001,
+              "cov_std": 0.025869373587234738,
+              "frac_ge_target": 0.7,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.0075412876605987535,
+              "hw_std_finite": 0.0006955749786193447
+            },
+            "jt": {
+              "cov_mean": 0.9456,
+              "cov_std": 0.033876124877776276,
+              "frac_ge_target": 0.52,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 1.2791075286865234,
+              "hw_std_finite": 0.22122391551959172
+            },
+            "joint_max": {
+              "cov_mean": 0.9456,
+              "cov_std": 0.033876124877776276,
+              "frac_ge_target": 0.52,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": [
+                0.10717411134329746,
+                0.05422242622090707,
+                1.2791075286865237
+              ],
+              "hw_std_finite": [
+                0.018535952624751963,
+                0.009377864775668118,
+                0.22122391551959175
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.9188,
+              "cov_std": 0.021631420835140216,
+              "frac_ge_target": 0.1,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.9445999999999999,
+              "cov_std": 0.016439127043708337,
+              "frac_ge_target": 0.46,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.8462,
+              "cov_std": 0.025705554073080818,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.8462,
+              "cov_std": 0.025705554073080818,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        }
+      },
+      "ood_rib": {
+        "10": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "eta": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "jt": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            },
+            "joint_max": {
+              "cov_mean": 1.0,
+              "cov_std": 0.0,
+              "frac_ge_target": 1.0,
+              "n_rep": 50,
+              "n_inf": 50,
+              "n_test": 190,
+              "hw_mean_finite": null,
+              "hw_std_finite": null
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.8289473684210527,
+              "cov_std": 0.006313103617949872,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.8749473684210527,
+              "cov_std": 0.005582168779930974,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.9104210526315789,
+              "cov_std": 0.005368442113646239,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.905263157894737,
+              "cov_std": 0.005316592339748472,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 190,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        },
+        "20": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.953888888888889,
+              "cov_std": 0.03978162233286393,
+              "frac_ge_target": 0.6,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.04908025515079499,
+              "hw_std_finite": 0.03235471512522166
+            },
+            "eta": {
+              "cov_mean": 0.9531111111111111,
+              "cov_std": 0.04940002845941876,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 0.015977687656879427,
+              "hw_std_finite": 0.009070968190904194
+            },
+            "jt": {
+              "cov_mean": 0.9520000000000002,
+              "cov_std": 0.0509640000597599,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": 1.3122640571594235,
+              "hw_std_finite": 0.7552726515734137
+            },
+            "joint_max": {
+              "cov_mean": 0.9515555555555557,
+              "cov_std": 0.05169146991994185,
+              "frac_ge_target": 0.66,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 180,
+              "hw_mean_finite": [
+                0.11302976674228706,
+                0.05718496856314993,
+                1.3489939295380264
+              ],
+              "hw_std_finite": [
+                0.062436601192619436,
+                0.03158844947924757,
+                0.7451718110846927
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.8288888888888889,
+              "cov_std": 0.009255479198167155,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.8751111111111112,
+              "cov_std": 0.008417189576865287,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.9106666666666667,
+              "cov_std": 0.007923799348792823,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.9056666666666666,
+              "cov_std": 0.008285197332289117,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 180,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        },
+        "50": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9617333333333332,
+              "cov_std": 0.027065386518435135,
+              "frac_ge_target": 0.66,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.041361325860023515,
+              "hw_std_finite": 0.012116950679071889
+            },
+            "eta": {
+              "cov_mean": 0.9601333333333334,
+              "cov_std": 0.02921466410280043,
+              "frac_ge_target": 0.7,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 0.01355306887626648,
+              "hw_std_finite": 0.0031342419197073756
+            },
+            "jt": {
+              "cov_mean": 0.9583999999999999,
+              "cov_std": 0.03019393100256664,
+              "frac_ge_target": 0.68,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": 1.1563549308776853,
+              "hw_std_finite": 0.26595920057408795
+            },
+            "joint_max": {
+              "cov_mean": 0.9583999999999999,
+              "cov_std": 0.03220005492875697,
+              "frac_ge_target": 0.72,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 150,
+              "hw_mean_finite": [
+                0.10118380404965846,
+                0.0511917596616157,
+                1.2076140769340205
+              ],
+              "hw_std_finite": [
+                0.023237742924994906,
+                0.011756633999557212,
+                0.27733910318913824
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.8292,
+              "cov_std": 0.015171879944261495,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.8739999999999999,
+              "cov_std": 0.012065580437447555,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.9087999999999999,
+              "cov_std": 0.011852456522745938,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.9037333333333334,
+              "cov_std": 0.012859611755899612,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 150,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        },
+        "100": {
+          "target": {
+            "x_h2": {
+              "cov_mean": 0.9433999999999999,
+              "cov_std": 0.035948375683550894,
+              "frac_ge_target": 0.62,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.03290833115577698,
+              "hw_std_finite": 0.005713260504405598
+            },
+            "eta": {
+              "cov_mean": 0.9458,
+              "cov_std": 0.033811602887114316,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 0.01176637944579124,
+              "hw_std_finite": 0.0017538566735297912
+            },
+            "jt": {
+              "cov_mean": 0.9497999999999999,
+              "cov_std": 0.034551942560352183,
+              "frac_ge_target": 0.58,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": 1.0270782756805417,
+              "hw_std_finite": 0.21993050234604988
+            },
+            "joint_max": {
+              "cov_mean": 0.9492000000000002,
+              "cov_std": 0.03409710024177948,
+              "frac_ge_target": 0.62,
+              "n_rep": 50,
+              "n_inf": 0,
+              "n_test": 100,
+              "hw_mean_finite": [
+                0.09025749490804148,
+                0.045663829605816816,
+                1.0772101565410503
+              ],
+              "hw_std_finite": [
+                0.01973130116627517,
+                0.009982625545677195,
+                0.23549022759536165
+              ]
+            }
+          },
+          "id_calibrated": {
+            "x_h2": {
+              "cov_mean": 0.8276,
+              "cov_std": 0.029385544134516748,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.015764886140823386
+            },
+            "eta": {
+              "cov_mean": 0.8734000000000002,
+              "cov_std": 0.02095768331175751,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.0067330896854400635
+            },
+            "jt": {
+              "cov_mean": 0.909,
+              "cov_std": 0.02287945339720995,
+              "frac_ge_target": 0.06,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": 0.6618057250976577
+            },
+            "joint_max": {
+              "cov_mean": 0.9033999999999999,
+              "cov_std": 0.02190983378135331,
+              "frac_ge_target": 0.0,
+              "n_rep": 50,
+              "n_test": 100,
+              "n_cal_id": 320,
+              "hw": [
+                0.05545150730375447,
+                0.02805449213369151,
+                0.6618057250976577
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

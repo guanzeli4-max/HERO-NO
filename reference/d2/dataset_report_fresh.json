@@ -1,0 +1,56 @@
+{
+  "d2_id_fresh": {
+    "n": 640,
+    "done": 640,
+    "converged": {
+      "64": 640,
+      "128": 640,
+      "256": 640
+    },
+    "rejected_total": 0,
+    "valid": 640,
+    "splits": {
+      "cal": {
+        "n": 320,
+        "valid": 320
+      },
+      "test": {
+        "n": 320,
+        "valid": 320
+      }
+    }
+  },
+  "d2_ood_epstau_fresh": {
+    "n": 200,
+    "done": 200,
+    "converged": {
+      "64": 200,
+      "128": 200,
+      "256": 200
+    },
+    "rejected_total": 9,
+    "valid": 200
+  },
+  "d2_ood_rib_fresh": {
+    "n": 200,
+    "done": 200,
+    "converged": {
+      "64": 200,
+      "128": 200,
+      "256": 200
+    },
+    "rejected_total": 1,
+    "valid": 200
+  },
+  "d2_ood_T_fresh": {
+    "n": 200,
+    "done": 200,
+    "converged": {
+      "64": 200,
+      "128": 200,
+      "256": 200
+    },
+    "rejected_total": 0,
+    "valid": 200
+  }
+}

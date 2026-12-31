@@ -1,0 +1,121 @@
+{
+ "note": "coverage of one calibration of size k ~ Beta(k+1-l, l), l = floor((k+1) alpha); the split-conformal guarantee is marginal over calibration draws. p_below_level = P(coverage < 1 - 2 alpha).",
+ "table": {
+  "a05": {
+   "10": {
+    "k": 10,
+    "alpha": 0.05,
+    "l": 0,
+    "rank": 11,
+    "threshold_infinite": true,
+    "threshold_is_max_score": false,
+    "beta_a": null,
+    "beta_b": null,
+    "mean_coverage": 1.0,
+    "q05_coverage": 1.0,
+    "below_level": 0.9,
+    "p_below_level": 0.0
+   },
+   "20": {
+    "k": 20,
+    "alpha": 0.05,
+    "l": 1,
+    "rank": 20,
+    "threshold_infinite": false,
+    "threshold_is_max_score": true,
+    "beta_a": 20,
+    "beta_b": 1,
+    "mean_coverage": 0.9523809523809523,
+    "q05_coverage": 0.8608916593317348,
+    "below_level": 0.9,
+    "p_below_level": 0.12157665459056931
+   },
+   "50": {
+    "k": 50,
+    "alpha": 0.05,
+    "l": 2,
+    "rank": 49,
+    "threshold_infinite": false,
+    "threshold_is_max_score": false,
+    "beta_a": 49,
+    "beta_b": 2,
+    "mean_coverage": 0.9607843137254902,
+    "q05_coverage": 0.9086018692803026,
+    "below_level": 0.9,
+    "p_below_level": 0.03378585969243189
+   },
+   "100": {
+    "k": 100,
+    "alpha": 0.05,
+    "l": 5,
+    "rank": 96,
+    "threshold_infinite": false,
+    "threshold_is_max_score": false,
+    "beta_a": 96,
+    "beta_b": 5,
+    "mean_coverage": 0.9504950495049505,
+    "q05_coverage": 0.9108037498411201,
+    "below_level": 0.9,
+    "p_below_level": 0.023711082663476803
+   }
+  },
+  "a10": {
+   "10": {
+    "k": 10,
+    "alpha": 0.1,
+    "l": 1,
+    "rank": 10,
+    "threshold_infinite": false,
+    "threshold_is_max_score": true,
+    "beta_a": 10,
+    "beta_b": 1,
+    "mean_coverage": 0.9090909090909091,
+    "q05_coverage": 0.7411344491069477,
+    "below_level": 0.8,
+    "p_below_level": 0.10737418240000005
+   },
+   "20": {
+    "k": 20,
+    "alpha": 0.1,
+    "l": 2,
+    "rank": 19,
+    "threshold_infinite": false,
+    "threshold_is_max_score": false,
+    "beta_a": 19,
+    "beta_b": 2,
+    "mean_coverage": 0.9047619047619048,
+    "q05_coverage": 0.7838938357931526,
+    "below_level": 0.8,
+    "p_below_level": 0.06917529027641088
+   },
+   "50": {
+    "k": 50,
+    "alpha": 0.1,
+    "l": 5,
+    "rank": 46,
+    "threshold_infinite": false,
+    "threshold_is_max_score": false,
+    "beta_a": 46,
+    "beta_b": 5,
+    "mean_coverage": 0.9019607843137255,
+    "q05_coverage": 0.8262088418358065,
+    "below_level": 0.8,
+    "p_below_level": 0.018496015060209342
+   },
+   "100": {
+    "k": 100,
+    "alpha": 0.1,
+    "l": 10,
+    "rank": 91,
+    "threshold_infinite": false,
+    "threshold_is_max_score": false,
+    "beta_a": 91,
+    "beta_b": 10,
+    "mean_coverage": 0.900990099009901,
+    "q05_coverage": 0.8482045713864065,
+    "below_level": 0.8,
+    "p_below_level": 0.0023335609862108267
+   }
+  }
+ }
+}
