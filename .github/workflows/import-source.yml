@@ -1,0 +1,22 @@
+name: Import verified HERO-NO source archive
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-source.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archive and add the published files
+        run: |
+          echo 'bdca66d1c4301350bbd78a9481485306c2e0b3b2dc1a8a10de45058a41e0d16b  HERO-NO-v1.0.0.zip' | sha256sum -c -
+          test ! -e src
+          unzip -q HERO-NO-v1.0.0.zip -d "$RUNNER_TEMP"
+          cp -rn "$RUNNER_TEMP/HERO-NO/." .
+          python release/check_release.py --skip-data
+          git add -- .gitattributes .gitignore src tests release reference scripts outputs/d2eval/r2_freeze_manifest.json paper pyproject.toml
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Expand verified HERO-NO source and reference results'
+          git push origin HEAD:main
